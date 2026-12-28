@@ -71,6 +71,22 @@ Lines that start with `?` need a look by eye, such as text on top of a photo.
 They don't fail the check. An automated check finds only some problems, so go
 through a changed page with only the keyboard too.
 
+## Previews
+
+Each pull request gets its own copy of the site, such as
+`desi-electric-pr-20.surge.sh`. The pull request comment links to it and to the
+visual comparison. Anyone with the link can open it, and search engines skip it.
+Closing the pull request removes it.
+
+This needs a [Surge](https://surge.sh) token that can only publish previews. Paste
+the token from the second command into the third:
+
+```sh
+vp exec surge login
+vp exec surge tokens add --domain 'desi-electric-pr-*.surge.sh' -m 'desi previews'
+gh secret set SURGE_TOKEN
+```
+
 ## Deployment
 
 A push to `main` publishes the site to
