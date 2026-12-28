@@ -1,30 +1,37 @@
-import { type ChangeEventHandler, type FormEventHandler, useState } from "react";
+import { type FormEventHandler, useState } from "react";
 import { Button, Form, FormGroup, Input, Label } from "reactstrap";
 import constants from "../constants";
 
-interface MyFormInput {
-  fullName?: string;
-  lastName?: string;
-  subject?: string;
-  message?: string;
-  email?: string;
-  phoneNumber?: string;
-  companyName?: string;
+function buildMailto(data: FormData): string {
+  const field = (name: string) => {
+    const value = data.get(name);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const contact = [
+    `Name: ${field("fullName")}`,
+    field("companyName") && `Company: ${field("companyName")}`,
+    `Email: ${field("email")}`,
+    `Phone: ${field("phoneNumber")}`,
+  ].filter(Boolean);
+
+  const subject = `Website message from ${field("fullName")}`;
+  // Email apps expect CRLF line breaks in a mailto link.
+  const body = `${field("message")}\n\n${contact.join("\n")}`.replace(/\r?\n/g, "\r\n");
+  return `mailto:${constants.COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-type FormComponentProps = {
-  handleChange: ChangeEventHandler<HTMLInputElement>;
-  onSubmit: FormEventHandler<HTMLFormElement>;
-  formSubmitted: boolean;
-};
+export default function ContactForm() {
+  const [mailto, setMailto] = useState<string>();
 
-export default function FormComponent({ handleChange, onSubmit }: FormComponentProps) {
-  const [input] = useState<MyFormInput>({});
-
-  const { fullName, message, companyName, email, phoneNumber } = input;
+  const onSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    const link = buildMailto(new FormData(e.currentTarget));
+    setMailto(link);
+    window.location.href = link;
+  };
 
   return (
-    <Form className="confirmation-form-container" onSubmit={(e) => onSubmit(e)}>
+    <Form className="confirmation-form-container" onSubmit={onSubmit}>
       <h4>Send Us a Message</h4>
 
       <p>
@@ -35,46 +42,25 @@ export default function FormComponent({ handleChange, onSubmit }: FormComponentP
       <FormGroup>
         <Label for="fullName">
           Full Name
-          <Input
-            type="text"
-            defaultValue={fullName}
-            onChange={handleChange}
-            name="fullName"
-            placeholder="Full Name"
-            required
-          />
+          <Input type="text" id="fullName" name="fullName" placeholder="Full Name" required />
         </Label>
         <Label for="companyName">
           Company Name (Optional)
-          <Input
-            type="text"
-            defaultValue={companyName}
-            onChange={handleChange}
-            name="companyName"
-            placeholder="Company Name"
-          />
+          <Input type="text" id="companyName" name="companyName" placeholder="Company Name" />
         </Label>
       </FormGroup>
 
       <FormGroup>
         <Label for="email">
           Email
-          <Input
-            type="email"
-            defaultValue={email}
-            onChange={handleChange}
-            name="email"
-            placeholder="Email"
-            required
-          />
+          <Input type="email" id="email" name="email" placeholder="Email" required />
         </Label>
 
-        <Label for="phone">
+        <Label for="phoneNumber">
           Phone Number
           <Input
-            type="text"
-            defaultValue={phoneNumber}
-            onChange={handleChange}
+            type="tel"
+            id="phoneNumber"
             name="phoneNumber"
             placeholder="(555) 555 - 5555"
             required
@@ -85,29 +71,30 @@ export default function FormComponent({ handleChange, onSubmit }: FormComponentP
       <FormGroup>
         <Label for="message">
           Message
+          {/* Some email apps cut off long mailto links. */}
           <Input
             type="textarea"
-            defaultValue={message}
-            onChange={handleChange}
-            placeholder="Ask us anything!"
+            id="message"
             name="message"
+            placeholder="Ask us anything!"
+            maxLength={1200}
             required
           />
         </Label>
       </FormGroup>
-      <FormGroup className="subject-type">
-        {/* <h5> Interested In </h5>
-          <div className="checkbox">
-            <Label for="exampleCheck" check>Partnerships
-            </Label>
-            <Input type="checkbox" name="check"className="checkbox"/>
-          </div> */}
-        <input type="hidden" name="*honeypot" />
-        <input type="hidden" name="*default_email" value={constants.COMPANY_EMAIL} />
-      </FormGroup>
       <Button className="form-submit-btn" type="submit">
-        Submit
+        Write Email
       </Button>
+      <p role="status">
+        {mailto === undefined ? (
+          "This opens your email app with your message filled in."
+        ) : (
+          <>
+            Press send in your email app to finish. If it did not open,{" "}
+            <a href={mailto}>try again</a> or write to {constants.COMPANY_EMAIL}.
+          </>
+        )}
+      </p>
     </Form>
   );
 }

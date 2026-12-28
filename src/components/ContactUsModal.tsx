@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Modal, ModalBody } from "reactstrap";
 import { FaEnvelope, FaPhone } from "react-icons/fa";
-import FormContainer from "./EmailForm/FormContainer";
+import ContactForm from "./EmailForm/Form";
 import constants from "./constants";
 
 function ContactUsModal() {
@@ -30,7 +30,7 @@ function ContactUsModal() {
             </span>
           </div>
           <div className="form">
-            <FormContainer />
+            <ContactForm />
           </div>
         </ModalBody>
       </Modal>
