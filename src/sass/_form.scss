@@ -1,33 +1,4 @@
 @import "./variables";
-.form-status {
-  color: $darkblue;
-  height: 500px;
-  padding: 10em;
-  svg {
-    width: 100px;
-    display: block;
-    margin: 40px auto 0;
-  }
-  .path {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 0;
-  }
-  .path.circle {
-    animation: dash 0.9s ease-in-out;
-  }
-
-  .path.check {
-    stroke-dashoffset: -100;
-    animation: check 3s ease-in;
-    animation-iteration-count: 1;
-  }
-  p {
-    margin-top: 3em;
-    font-style: italic;
-    text-align: center;
-  }
-}
-
 .confirmation-form-container {
   position: relative;
   padding: 30px;
