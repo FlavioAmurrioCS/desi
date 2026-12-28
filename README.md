@@ -73,7 +73,9 @@ vp run check-accessibility
 
 This runs [axe](https://github.com/dequelabs/axe-core) on every page of the
 build. It opens the menu and the contact dialog too. The check fails on problems
-such as faint text or a field without a label.
+such as faint text or a field without a label. It also fails if a page scrolls
+sideways or text sticks out of the window, including on phones that are only 320
+or 360 pixels wide.
 
 Lines that start with `?` need a look by eye, such as text on top of a photo.
 They don't fail the check. An automated check finds only some problems, so go

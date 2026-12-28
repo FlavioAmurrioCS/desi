@@ -13,6 +13,12 @@ export const WIDTHS = [
   { name: "desktop", width: 1280, height: 800 },
 ];
 
+/** Where text and boxes run out of room first. */
+export const SMALL_PHONES = [
+  { name: "320 px phone", width: 320, height: 568 },
+  { name: "360 px phone", width: 360, height: 640 },
+];
+
 export async function launch(): Promise<Browser> {
   try {
     return await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });

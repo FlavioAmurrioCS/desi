@@ -4,8 +4,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import axe, { type AxeResults, type NodeResult } from "axe-core";
-import { basePath, findPaths, launch, openSite } from "./browser.ts";
-import { listViews, openView, viewName } from "./compare/capture.ts";
+import { basePath, findPaths, launch, openSite, SMALL_PHONES, WIDTHS } from "./browser.ts";
+import { inspect, listViews, openView, viewName } from "./compare/capture.ts";
 import { finish, inParallel, note, type Places } from "./problems.ts";
 
 interface Contrast {
@@ -40,11 +40,19 @@ let summary: string;
 try {
   const site = await openSite(browser, folder);
   const base = basePath(folder);
-  const views = listViews(await findPaths(site, base), base);
+  const views = listViews(await findPaths(site, base), base, [...SMALL_PHONES, ...WIDTHS]);
   await inParallel(views, async (view) => {
     const page = await openView(site, view);
     // The dialog fades in on a timer, and half-faded text has other colors.
     await page.waitForTimeout(500);
+    // Text that is wider than only its own box can still be fine.
+    const tooWide = (await page.evaluate(inspect)).overflow.filter((problem) =>
+      /scrolls sideways|sticks out of the window/.test(problem),
+    );
+    if (tooWide.length > 0) {
+      const more = tooWide.length > 2 ? `, and ${tooWide.length - 2} more` : "";
+      note(problems, `Too wide: ${tooWide.slice(0, 2).join(", ")}${more}`, viewName(view));
+    }
     await page.evaluate(axe.source);
     const { violations, incomplete } = await page.evaluate((): Promise<AxeResults> =>
       (globalThis as unknown as { axe: typeof axe }).axe.run(),
