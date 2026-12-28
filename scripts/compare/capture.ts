@@ -21,8 +21,8 @@ export function viewName(view: View): string {
   return `${view.path} ${view.size.name}${view.open ? `, ${view.open} open` : ""}`;
 }
 
-export function listViews(paths: string[], base = "/"): View[] {
-  return WIDTHS.flatMap((size): View[] => [
+export function listViews(paths: string[], base = "/", sizes = WIDTHS): View[] {
+  return sizes.flatMap((size): View[] => [
     ...[...paths, `${base}no-such-page`].map((path) => ({ path, size })),
     // The home page has its own navigation bar, so open these there and on one
     // other page.
@@ -88,7 +88,7 @@ export async function capture(site: BrowserContext, view: View): Promise<Capture
 }
 
 /** Runs in the page. */
-function inspect(): Omit<Capture, "image"> {
+export function inspect(): Omit<Capture, "image"> {
   const text: Capture["text"] = {};
   const overflow: string[] = [];
   const windowWidth = document.documentElement.clientWidth;
