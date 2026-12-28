@@ -5,7 +5,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
 
 // Requests to this address are answered from the build folder, so the checks
 // need no server, no free port and no network access.
-export const ORIGIN = "http://site.test";
+const ORIGIN = "http://site.test";
 
 export const WIDTHS = [
   { name: "phone", width: 390, height: 844 },
@@ -33,7 +33,7 @@ export function basePath(folder: string): string {
 /** Opens a build folder as a website. Unknown pages load the app, as in production. */
 export async function openSite(browser: Browser, folder: string): Promise<BrowserContext> {
   const base = basePath(folder);
-  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const context = await browser.newContext({ baseURL: ORIGIN, reducedMotion: "reduce" });
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== ORIGIN) return route.abort();
@@ -50,8 +50,18 @@ export async function openSite(browser: Browser, folder: string): Promise<Browse
   return context;
 }
 
+/** Opens a published website, such as `https://www.desielectric.com/`. */
+export function openLiveSite(browser: Browser, address: URL): Promise<BrowserContext> {
+  return browser.newContext({ baseURL: address.origin, reducedMotion: "reduce" });
+}
+
+/** GitHub Pages adds a slash to the address of a page. */
+export function withoutSlash(pathname: string, base: string): string {
+  return pathname === base ? base : pathname.replace(/\/$/, "");
+}
+
 export async function visit(page: Page, pathname: string): Promise<void> {
-  await page.goto(ORIGIN + pathname, { waitUntil: "load" });
+  await page.goto(pathname, { waitUntil: "load" });
   await page.addStyleTag({
     content: `*, *::before, *::after {
       animation-duration: 0s !important;
@@ -73,8 +83,13 @@ export async function findPaths(site: BrowserContext, base = "/"): Promise<strin
       .evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
     for (const link of links) {
       const url = new URL(link);
-      if (url.origin === ORIGIN && url.pathname.startsWith(base) && !paths.includes(url.pathname))
-        paths.push(url.pathname);
+      const target = withoutSlash(url.pathname, base);
+      if (
+        url.origin === new URL(page.url()).origin &&
+        target.startsWith(base) &&
+        !paths.includes(target)
+      )
+        paths.push(target);
     }
   }
   await page.close();

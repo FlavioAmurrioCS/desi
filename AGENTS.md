@@ -51,7 +51,8 @@ tooling comes from the
 
 - `src/components/` holds the pages and `src/components/constants.tsx` the
   company details. Styles are in `src/sass/`.
-- `scripts/check-links.ts` checks every link and button of the build in `dist/`.
+- `scripts/check-links.ts` checks every link and button of the build in `dist/`,
+  or of a published site if you pass its address.
   Run `vp run build` and `vp run check-links` after changing one.
 - `scripts/check-accessibility.ts` checks the same build with axe. Run
   `vp run check-accessibility` after changing markup or colors.

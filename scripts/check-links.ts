@@ -1,10 +1,20 @@
 /// <reference lib="dom" />
-// Checks every link and button of the build in dist/. See README.md.
+// Checks every link and button of the build in dist/, or of a published website.
+// See README.md.
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import type { BrowserContext, Locator, Page } from "playwright-core";
-import { basePath, findPaths, launch, openSite, ORIGIN, visit, WIDTHS } from "./browser.ts";
+import {
+  basePath,
+  findPaths,
+  launch,
+  openLiveSite,
+  openSite,
+  visit,
+  WIDTHS,
+  withoutSlash,
+} from "./browser.ts";
 import { finish, inParallel, note, type Places } from "./problems.ts";
 
 const NOT_FOUND = /page not found/i;
@@ -32,12 +42,15 @@ async function settle(page: Page): Promise<string> {
 async function open(site: BrowserContext, pathname: string, size: (typeof WIDTHS)[number]) {
   const page = await site.newPage();
   page.setDefaultTimeout(3000);
+  page.setDefaultNavigationTimeout(live ? 30_000 : 3000);
   await page.setViewportSize(size);
   const place = `${pathname} ${size.name}`;
   page.on("pageerror", (error) => note(problems, `Script error: ${error.message}`, place));
   page.on("console", (message) => {
     if (message.type() !== "error" || EMAIL_APP_BLOCKED.test(message.text())) return;
     const { url } = message.location();
+    // A published website answers an unknown address with status 404.
+    if (live && pathname === missing && new URL(url, live).pathname === missing) return;
     note(problems, `Console error: ${message.text()} ${url}`.trim(), place);
   });
   await visit(page, pathname);
@@ -66,7 +79,7 @@ async function checkAddresses(page: Page, base: string, place: string): Promise<
       if (!/^\+\d{8,15}$/.test(address)) problem("needs a number such as +15713180076");
     } else if (url.protocol === "mailto:") {
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(address)) problem("needs an email address");
-    } else if (url.origin === ORIGIN) {
+    } else if (url.origin === new URL(page.url()).origin) {
       if (!url.pathname.startsWith(base)) problem(`leaves the site, which is under ${base}`);
     } else if (url.protocol === "https:") {
       note(externalLinks, href, place);
@@ -153,7 +166,7 @@ async function checkButtons(
     }
     if (works) {
       if (clicks.length > 0) await checkAddresses(page, base, place);
-      const samePage = new URL(page.url()).pathname === pathname;
+      const samePage = withoutSlash(new URL(page.url()).pathname, base) === pathname;
       for (const key of samePage ? (await findButtons(page)).keys() : []) {
         if (seen.has(key)) continue;
         seen.add(key);
@@ -183,16 +196,20 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { external: { type: "boolean", default: false }, report: { type: "string" } },
 });
-const folder = path.resolve(positionals[0] ?? "dist");
-if (!existsSync(path.join(folder, "index.html"))) {
+const target = positionals[0] ?? "dist";
+const live = /^https?:/.test(target) ? new URL(target.replace(/\/*$/, "/")) : undefined;
+const folder = path.resolve(target);
+if (!live && !existsSync(path.join(folder, "index.html"))) {
   throw new Error(`No build in ${folder}. Run \`vp run build\` first.`);
 }
+
+const base = live ? live.pathname : basePath(folder);
+const missing = `${base}no-such-page`;
 
 const browser = await launch();
 let summary: string;
 try {
-  const site = await openSite(browser, folder);
-  const base = basePath(folder);
+  const site = await (live ? openLiveSite(browser, live) : openSite(browser, folder));
   const pages = await findPaths(site, base);
   let buttons = 0;
   await inParallel(
@@ -206,7 +223,6 @@ try {
     },
   );
 
-  const missing = `${base}no-such-page`;
   const page = await open(site, missing, WIDTHS[0]);
   if (!NOT_FOUND.test(await page.locator(".app-container").innerText())) {
     note(problems, 'An unknown address does not show "Page not found"', missing);
