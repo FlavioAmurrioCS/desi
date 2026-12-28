@@ -82,9 +82,6 @@
   .body {
     margin-top: 8%;
     padding: 1rem;
-    p {
-      max-width: $line-length;
-    }
   }
 }
 
@@ -288,10 +285,7 @@
       border: 3px solid $darkblue;
     }
     .subtitle {
-      // As wide as the sections below, so their left edges line up.
-      display: block;
       margin: 5% auto 0;
-      padding-right: max(0px, 100% - #{$line-length});
     }
     .pretend-footer {
       @extend .container-width;
