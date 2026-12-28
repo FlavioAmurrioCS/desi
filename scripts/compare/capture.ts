@@ -92,7 +92,7 @@ export function listViews(paths: string[]): View[] {
     // The home page has its own navigation bar, so open these there and on one
     // other page.
     ...["/", "/about"].flatMap((path): View[] => [
-      ...(size.name === "phone" ? [{ path, size, open: "menu" as const }] : []),
+      ...(size.name !== "desktop" ? [{ path, size, open: "menu" as const }] : []),
       { path, size, open: "contact dialog" },
     ]),
   ]);
