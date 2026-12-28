@@ -57,6 +57,7 @@ repos:
       - id: arbitre
       # - id: bash-syntax-check
       # - id: mise-fmt
+      - id: vp-check
       - id: mise-lock
       # - id: oxfmt-json
       # - id: oxfmt-yaml

@@ -39,6 +39,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # changelog-check compares with origin/main
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: vp install --frozen-lockfile # the vp-check hook type checks the source
       - run: vale sync
       - uses: FlavioAmurrioCS/actions/pre-commit@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
       - if: ${{ !cancelled() }}
@@ -60,7 +61,6 @@ jobs:
         with:
           install_args: node pnpm viteplus
       - run: vp install --frozen-lockfile
-      - run: vp check
       # GitHub Pages serves the site from /desi/. A custom domain needs no --base.
       - run: vp run build --base=/desi/
       # Pages serves 404.html for unknown paths, so links such as /desi/about load the app.
