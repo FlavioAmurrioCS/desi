@@ -232,7 +232,7 @@
     }
     .inner__col {
       width: 33%;
-      min-width: 300px;
+      min-width: min(300px, 100%);
       padding: 0 2em 4em 1em;
     }
   }
@@ -272,7 +272,8 @@
       @include bg-img-full($project-image, $size: cover, $position: center);
       @include font-component($icewhite, $title, center, uppercase);
       font-weight: bolder;
-      padding: 1em;
+      // Less room at the sides on phones, so the longest word fits.
+      padding: 1em min(1em, 8vw);
       border: 3px solid $darkblue;
     }
     .subtitle {
@@ -339,6 +340,7 @@
       margin-bottom: 5vh;
       .fundedWorkIcon {
         width: calc(250px + 5vmax);
+        max-width: 100%;
         height: calc(150px + 5vmax);
         background: none;
         border: none;
