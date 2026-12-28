@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+name: Pull request closed
+# Only starts publish.yaml, which then leaves the closed pull request out. GitHub
+# blocks pull_request_target in public repositories, so publish.yaml can't
+# listen for this itself.
+on:
+  pull_request:
+    types: [closed]
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  closed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "publish.yaml runs next"
