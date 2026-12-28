@@ -65,6 +65,17 @@ jobs:
       - run: vp run build --base=/desi/
       # Pages serves 404.html for unknown paths, so links such as /desi/about load the app.
       - run: cp dist/index.html dist/404.html
+      # Checks the files that get published, so a broken link stops the deploy.
+      - run: vp run check-links --report "$RUNNER_TEMP/pr-report/links.json"
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-report-links
+          path: ${{ runner.temp }}/pr-report
+          if-no-files-found: ignore
+          retention-days: 1
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

@@ -51,6 +51,8 @@ tooling comes from the
 
 - `src/components/` holds the pages and `src/components/constants.tsx` the
   company details. Styles are in `src/sass/`.
+- `scripts/check-links.ts` checks every link and button of the build in `dist/`.
+  Run `vp run build` and `vp run check-links` after changing one.
 - `scripts/compare/` compares screenshots of `main` and the current files. Run
   `vp run compare` after a visual change and look at the pictures in
   `compare-report/images/`.
