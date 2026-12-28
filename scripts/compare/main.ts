@@ -12,7 +12,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { capture, findPaths, launch, listViews, openSite, type Capture } from "./capture.ts";
+import { findPaths, launch, openSite } from "../browser.ts";
+import { capture, listViews, type Capture } from "./capture.ts";
 import { compareView, describe, percent, toHtml, toMarkdown, type Findings } from "./report.ts";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -72,7 +73,7 @@ async function main(): Promise<void> {
     build(root, after);
 
     const sites = await Promise.all([openSite(browser, before), openSite(browser, after)]);
-    const paths = new Set((await Promise.all(sites.map(findPaths))).flat());
+    const paths = new Set((await Promise.all(sites.map((site) => findPaths(site)))).flat());
     const views = listViews([...paths]);
 
     const captures: (Capture | Error)[][] = [];

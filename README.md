@@ -19,8 +19,8 @@ mise run lint   # every pre-commit hook on every file
 ## Visual comparison
 
 ```sh
-vp run compare:browser  # once: download the browser
-vp run compare          # compare your files with main
+vp run browser  # once: download the browser
+vp run compare  # compare your files with main
 ```
 
 This builds `main` and your current files, and takes screenshots of every page
@@ -32,9 +32,29 @@ widths side by side.
 
 - `vp run compare --base <commit>` compares with another commit, or with a
   folder that has a finished build.
-- `CHROMIUM_PATH` selects another Chromium or Chrome program.
+- `CHROMIUM_PATH` selects another Chromium or Chrome program. The link check
+  uses it too.
 
 Each pull request runs the same comparison and links the report in its comment.
+
+## Links and buttons
+
+```sh
+vp run build
+vp run check-links
+```
+
+This opens every page of the build in `dist/` at the same three widths. It
+fails if:
+
+- a link leads to a blank or missing page
+- a phone, fax, or email link is malformed
+- a button does nothing or cannot be reached
+- an image does not load, or the console shows an error
+
+It also clicks buttons that appear later, such as the one in the contact form.
+CI runs this before each deploy. A weekly workflow adds `--external` to check
+links to other websites, which can break at any time.
 
 ## Deployment
 

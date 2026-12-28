@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "browser": "playwright-core install --only-shell chromium",
+    "check-links": "node scripts/check-links.ts",
     "compare": "node scripts/compare/main.ts",
-    "compare:browser": "playwright-core install --only-shell chromium",
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "lint": "vp lint",
