@@ -352,11 +352,7 @@
         width: 100%;
       }
       h4 {
-        @include font-component(
-          $darkblue,
-          $size: $subheading,
-          $transform: uppercase
-        );
+        @include font-component($darkblue, $size: $subheading, $transform: uppercase);
       }
     }
     .carousel-container {

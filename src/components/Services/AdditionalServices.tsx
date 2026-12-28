@@ -1,4 +1,3 @@
-import React from "react";
 import { Card, CardHeader, CardFooter, CardBody } from "reactstrap";
 import { serviceData } from "./ServiceData";
 import ContactUsModal from "../ContactUsModal";

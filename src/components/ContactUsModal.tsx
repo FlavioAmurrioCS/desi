@@ -24,9 +24,7 @@ function ContactUsModal() {
                 <FaPhone /> {constants.COMPANY_PHONE}
               </a>
               <br />
-              <a
-                href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}
-              >
+              <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
                 <FaEnvelope /> {constants.COMPANY_EMAIL}
               </a>
             </span>

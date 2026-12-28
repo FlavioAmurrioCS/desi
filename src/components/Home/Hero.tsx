@@ -1,21 +1,16 @@
-import React from "react";
-import { Slide, Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 import receptionUp from "../../img/receptionUP.png";
 import receptionDown from "../../img/receptionDown.png";
 
-export default function Hero(): JSX.Element {
+export default function Hero() {
   return (
     <div className="hero__container">
       <div className="container__inner">
-        <Fade direction="down">
-          <img
-            src={receptionUp}
-            className="hero__prop-img"
-            alt="Line art reception table"
-          />
-        </Fade>
+        <Reveal from={{ opacity: 0, y: "-100%" }} duration={1000}>
+          <img src={receptionUp} className="hero__prop-img" alt="Line art reception table" />
+        </Reveal>
 
-        <Fade>
+        <Reveal from={{ opacity: 0 }} duration={1000}>
           <div className="title-card">
             <p className="title">
               <strong>Desi</strong> Electric
@@ -23,14 +18,10 @@ export default function Hero(): JSX.Element {
             <hr className="title-divider"></hr>
             <p className="subtitle">DMV's Finest Electricians</p>
           </div>
-        </Fade>
-        <Fade direction="up">
-          <img
-            src={receptionDown}
-            className="hero__prop-img"
-            alt="Line art reception table"
-          />
-        </Fade>
+        </Reveal>
+        <Reveal from={{ opacity: 0, y: "100%" }} duration={1000}>
+          <img src={receptionDown} className="hero__prop-img" alt="Line art reception table" />
+        </Reveal>
       </div>
     </div>
   );

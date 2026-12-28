@@ -10,6 +10,7 @@ export default function Projects() {
       <div className="project-gallery">
         {projects.map((project, i) => (
           <CustomizedModal
+            key={i}
             buttonTitle={project.locationTitle}
             background={project.images[0]}
             modelTitle={project.locationFull}

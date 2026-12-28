@@ -1,34 +1,18 @@
 @import "./variables";
 
-@mixin flex(
-  $direction: column,
-  $wrap: nowrap,
-  $horizontal-pos: center,
-  $vertical-pos: center
-) {
+@mixin flex($direction: column, $wrap: nowrap, $horizontal-pos: center, $vertical-pos: center) {
   display: flex;
   flex-flow: $direction $wrap;
   justify-content: $horizontal-pos;
   align-content: $vertical-pos;
 }
 
-@mixin bg-img-full(
-  $path,
-  $color: transparent,
-  $repeat: no-repeat,
-  $position: 0 0,
-  $size: null
-) {
+@mixin bg-img-full($path, $color: transparent, $repeat: no-repeat, $position: 0 0, $size: null) {
   background: $color url("#{$path--image}/#{$path}") $repeat $position;
   background-size: $size;
 }
 
-@mixin btn(
-  $border-color: white,
-  $bkgrd-clr: transparent,
-  $hover-color: white,
-  $txtclr: black
-) {
+@mixin btn($border-color: white, $bkgrd-clr: transparent, $hover-color: white, $txtclr: black) {
   border-radius: 0;
   padding: 15px;
   width: 200px;

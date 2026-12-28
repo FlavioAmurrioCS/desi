@@ -1,4 +1,4 @@
-import { ChangeEventHandler, FormEventHandler, useState } from "react";
+import { type ChangeEventHandler, type FormEventHandler, useState } from "react";
 import { Button, Form, FormGroup, Input, Label } from "reactstrap";
 import constants from "../constants";
 
@@ -18,11 +18,7 @@ type FormComponentProps = {
   formSubmitted: boolean;
 };
 
-export default function FormComponent({
-  handleChange,
-  onSubmit,
-  formSubmitted,
-}: FormComponentProps) {
+export default function FormComponent({ handleChange, onSubmit }: FormComponentProps) {
   const [input] = useState<MyFormInput>({});
 
   const { fullName, message, companyName, email, phoneNumber } = input;
@@ -32,9 +28,9 @@ export default function FormComponent({
       <h4>Send Us a Message</h4>
 
       <p>
-        We take our commitment to our clients seriously. If you cannot find the
-        answer to your questions on our site, or would like to inquire about
-        future partnerships and projects, please do not hesitate to contact us.
+        We take our commitment to our clients seriously. If you cannot find the answer to your
+        questions on our site, or would like to inquire about future partnerships and projects,
+        please do not hesitate to contact us.
       </p>
       <FormGroup>
         <Label for="fullName">
@@ -107,11 +103,7 @@ export default function FormComponent({
             <Input type="checkbox" name="check"className="checkbox"/>
           </div> */}
         <input type="hidden" name="*honeypot" />
-        <input
-          type="hidden"
-          name="*default_email"
-          value={constants.COMPANY_EMAIL}
-        />
+        <input type="hidden" name="*default_email" value={constants.COMPANY_EMAIL} />
       </FormGroup>
       <Button className="form-submit-btn" type="submit">
         Submit

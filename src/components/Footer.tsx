@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import constants from "./constants";
 
@@ -22,10 +21,8 @@ function Footer() {
           <p>{constants.COMPANY_TITLE}</p>
         </div>
         <div className="footer__links">
-          <Link to="/about">Who We Are</Link> |
-          <Link to="/services">What We Do</Link> |
-          <Link to="/experience">Our Experience</Link> |
-          <Link to="/contact">Contact Us</Link>
+          <Link to="/about">Who We Are</Link> |<Link to="/services">What We Do</Link> |
+          <Link to="/experience">Our Experience</Link> |<Link to="/contact">Contact Us</Link>
         </div>
         <div className="footer__contact">
           <p>
@@ -42,9 +39,7 @@ function Footer() {
               {constants.COMPANY_FAX}
             </a>{" "}
             <br />
-            <a
-              href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}
-            >
+            <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
               {constants.COMPANY_EMAIL}
             </a>{" "}
             <br />
@@ -55,11 +50,7 @@ function Footer() {
         <div className="footer__copyright">
           <p>
             © 2019 Copyright:
-            <a href={constants.COMPANY_WEBSITE}>
-              {" "}
-              {constants.COMPANY_TITLE}
-            </a>{" "}
-            All Rights Reserved.
+            <a href={constants.COMPANY_WEBSITE}> {constants.COMPANY_TITLE}</a> All Rights Reserved.
           </p>
         </div>
         <div className="footer__socialmedia">

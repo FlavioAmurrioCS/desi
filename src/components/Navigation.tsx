@@ -1,13 +1,6 @@
-import React, { useState } from "react";
-import {
-  Collapse,
-  Navbar,
-  NavbarToggler,
-  NavbarBrand,
-  Nav,
-  NavItem,
-} from "reactstrap";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Collapse, Navbar, NavbarToggler, NavbarBrand, Nav, NavItem } from "reactstrap";
+import { Link, useLocation } from "react-router-dom";
 import ContactUsModal from "./ContactUsModal";
 import constants from "./constants";
 
@@ -17,7 +10,7 @@ export default function Navigation() {
   const toggle = () => setIsOpen(!isOpen);
 
   const home = "/";
-  const otherUrl = window.location.pathname;
+  const otherUrl = useLocation().pathname;
 
   return (
     <nav className={home === otherUrl ? "nav-alt" : ""}>
@@ -29,10 +22,8 @@ export default function Navigation() {
             {/* ONLY APPEARS ON HOMEPAGE */}
             <div className={home === otherUrl ? "d-none" : "align-left"}>
               <NavbarBrand
-                className={
-                  home === otherUrl ? "" : "d-none d-md-flex div-brand-alt"
-                }
-                href="/"
+                className={home === otherUrl ? "" : "d-none d-md-flex div-brand-alt"}
+                href={import.meta.env.BASE_URL}
               >
                 <img
                   className="logo-img"
@@ -52,10 +43,8 @@ export default function Navigation() {
                 <Link to="/services">What We Do</Link>
               </NavItem>
               <NavbarBrand
-                className={
-                  home === otherUrl ? "div__brand d-none d-md-block" : "d-none"
-                }
-                href="/"
+                className={home === otherUrl ? "div__brand d-none d-md-block" : "d-none"}
+                href={import.meta.env.BASE_URL}
               >
                 <img
                   className="logo-img"
@@ -66,11 +55,7 @@ export default function Navigation() {
               <NavItem>
                 <Link to="/experience">Our Experience</Link>
               </NavItem>
-              <div
-                className={
-                  home === otherUrl ? "btn__contact-home" : "btn__contact"
-                }
-              >
+              <div className={home === otherUrl ? "btn__contact-home" : "btn__contact"}>
                 <ContactUsModal />
               </div>
             </div>
