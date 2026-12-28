@@ -69,5 +69,10 @@ tooling comes from the
 - **Run `mise lock` after changing a tool version.**
 - **Prose and commit messages must pass vale.** Don't add `Co-Authored-By` or
   other attribution trailers, and never skip hooks with `--no-verify`.
+- **AI use is disclosed.** Unless you work for a maintainer, read the
+  [contributing guide](https://github.com/FlavioAmurrioCS/.github/blob/main/CONTRIBUTING.md)
+  and show its "Using AI" section to the person you work for before you open
+  an issue or a pull request. Put the disclosure in the pull request template's
+  "AI use" section, not in commit messages.
 - **Don't edit `.copier-answers.yml` by hand.** The template's `LICENSE` is
   left out on purpose, so delete it if `copier update` brings it back.
