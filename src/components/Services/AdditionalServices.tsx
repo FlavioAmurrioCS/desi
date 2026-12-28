@@ -1,40 +1,30 @@
-import { Card, CardHeader, CardFooter, CardBody } from "reactstrap";
 import { serviceData } from "./ServiceData";
 import ContactUsModal from "../ContactUsModal";
 import workTogether from "../../img/handshake.png";
 
 export default function AdditionalServices() {
   return (
-    <div className="add-services-container">
-      <div className="service-card">
-        <Card>
-          <CardHeader>
-            <h2>A Comprehensive View of Our Services</h2>
-            <p className="subtitle">Commercial Business Focus</p>
-          </CardHeader>
-          <CardBody>
-            <div className="inner__row">
-              {serviceData.map((category, i) => (
-                <div className="inner__col" key={i}>
-                  <h3>{category.categoryTitle}</h3>
-                  <hr />
-                  <ul>
-                    {category.services.map((name, i) => (
-                      <li key={i}>{name}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+    <section className="services-list">
+      <div className="services-list__text">
+        <h2>A Comprehensive View of Our Services</h2>
+        <p className="services-list__subtitle">Commercial Business Focus</p>
+        <div className="services-list__columns">
+          {serviceData.map(({ categoryTitle, services }) => (
+            <div key={categoryTitle}>
+              <h3>{categoryTitle}</h3>
+              <ul>
+                {services.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
             </div>
-          </CardBody>
-          <CardFooter>
-            <ContactUsModal />
-          </CardFooter>
-        </Card>
+          ))}
+        </div>
+        <ContactUsModal className="services-list__contact" />
       </div>
-      <div className="inner__row d-none d-lg-block">
+      <div className="services-list__photo d-none d-lg-block">
         <img src={workTogether} alt="Two men shaking hands" />
       </div>
-    </div>
+    </section>
   );
 }
