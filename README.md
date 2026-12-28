@@ -16,6 +16,25 @@ vp run build    # type check and build into dist/
 mise run lint   # every pre-commit hook on every file
 ```
 
+## Visual comparison
+
+```sh
+vp run compare:browser  # once: download the browser
+vp run compare          # compare your files with main
+```
+
+This builds `main` and your current files, and takes screenshots of every page
+at phone, tablet, and desktop widths. It also opens the menu and the contact
+dialog. `compare-report/report.html` shows each view that changed, before and
+after, with the differences in red. It also lists changed text styles and
+anything that sticks out of the window.
+
+- `vp run compare --base <commit>` compares with another commit, or with a
+  folder that has a finished build.
+- `CHROMIUM_PATH` selects another Chromium or Chrome program.
+
+Each pull request runs the same comparison and links the report in its comment.
+
 ## Deployment
 
 A push to `main` publishes the site to

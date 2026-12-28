@@ -69,10 +69,48 @@ jobs:
         with:
           path: dist
           retention-days: 1
+  compare:
+    # Shows what the PR changes on every page. It never blocks merging, since
+    # many changes are intentional.
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the script also builds the commit the PR started from
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm viteplus
+      - run: vp install --frozen-lockfile
+      - run: vp run compare
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
+      # Not zipped, so the link opens the report in the browser.
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: compare-report/report.html
+          archive: false
+          retention-days: 14
+      - name: Write the section of the PR comment
+        env:
+          REPORT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pr-report"
+          jq '{version: 1, id: "compare", title: "Visual changes"} + .
+            | .details = "[Open the report with pictures](\(env.REPORT_URL))\n\n" + .details' \
+            compare-report/summary.json > "$RUNNER_TEMP/pr-report/compare.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-report-compare
+          path: ${{ runner.temp }}/pr-report
+          retention-days: 1
   report:
     # Waits for every other job, so their results go into one comment, and
     # still reports when they fail. Its last step is the check main requires.
-    needs: [pending, lint, build] # add every other job except deploy
+    needs: [pending, lint, build, compare] # add every other job except deploy
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -90,8 +128,8 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           NEEDS: ${{ toJSON(needs) }}
-        # pending only posts a notice, so its result doesn't count.
-        run: jq -e 'del(.pending) | all(.[]; .result == "success")' <<< "$NEEDS"
+        # pending only posts a notice and compare only informs, so they don't count.
+        run: jq -e 'del(.pending, .compare) | all(.[]; .result == "success")' <<< "$NEEDS"
   cancelled:
     # report doesn't start in a cancelled run, so this job changes the notice.
     # After a newer push, the new run waits for it and then posts its own.

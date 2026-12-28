@@ -51,6 +51,9 @@ tooling comes from the
 
 - `src/components/` holds the pages and `src/components/constants.tsx` the
   company details. Styles are in `src/sass/`.
+- `scripts/compare/` compares screenshots of `main` and the current files. Run
+  `vp run compare` after a visual change and look at the pictures in
+  `compare-report/images/`.
 - `.vite-hooks/` holds the git hooks. They run `vp staged` and then pre-commit.
   Don't run `pre-commit install`, since Vite+ owns `core.hooksPath`.
 - `.config/mise/config.toml` pins every tool, and `mise.lock` locks them.
