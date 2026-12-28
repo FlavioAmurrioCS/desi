@@ -178,6 +178,58 @@ async function checkButtons(
   return seen.size;
 }
 
+/** Follows links as a visitor on a phone does, to and from the end of a page. */
+async function checkNavigation(
+  site: BrowserContext,
+  base: string,
+  pathname: string,
+): Promise<void> {
+  const place = `${pathname} ${WIDTHS[0].name}`;
+  const page = await open(site, pathname, WIDTHS[0]);
+  const scrolled = () => page.evaluate(() => Math.round(scrollY));
+  const isHere = (url: string) => withoutSlash(new URL(url).pathname, base) === pathname;
+  const findLink = async (area: string) => {
+    for (const link of await page.locator(`${area} a:visible`).all()) {
+      const href = await link.evaluate((a) => (a as HTMLAnchorElement).href);
+      const { origin } = new URL(href);
+      // The home page is in every menu as a logo, which loads the site again.
+      if (origin === new URL(page.url()).origin && !isHere(href) && !href.endsWith(base)) {
+        return link;
+      }
+    }
+    return undefined;
+  };
+
+  const footerLink = await findLink("footer");
+  if (footerLink) {
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    const before = await scrolled();
+    await footerLink.click();
+    await settle(page);
+    if ((await scrolled()) > 0) note(problems, "A footer link opens a page below its top", place);
+    await page.goBack();
+    await settle(page);
+    if (Math.abs((await scrolled()) - before) > 5) {
+      note(problems, "Going back does not return to the old position", place);
+    }
+  }
+
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  const menuButton = page.locator("nav .navbar-toggler");
+  await menuButton.click();
+  await settle(page);
+  const menuLink = await findLink("nav");
+  if (menuLink) {
+    await menuLink.click();
+    await settle(page);
+    if (await findLink("nav")) note(problems, "The menu stays open on the next page", place);
+    await page.goBack();
+    await settle(page);
+    if (await findLink("nav")) note(problems, "Going back opens the menu again", place);
+  }
+  await page.close();
+}
+
 /** Other websites, which can fail for reasons that have nothing to do with a change. */
 async function checkExternalLinks(): Promise<void> {
   await inParallel([...externalLinks], async ([href, places]) => {
@@ -222,6 +274,8 @@ try {
       buttons += clicked;
     },
   );
+
+  await inParallel(pages, (pathname) => checkNavigation(site, base, pathname));
 
   const page = await open(site, missing, WIDTHS[0]);
   if (!NOT_FOUND.test(await page.locator(".app-container").innerText())) {

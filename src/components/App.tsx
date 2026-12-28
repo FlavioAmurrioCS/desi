@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 
 import Navigation from "./Navigation";
 import Footer from "./Footer";
@@ -10,7 +11,18 @@ import About from "./About/About";
 import Experience from "./Experience/ExperienceContainer";
 import Services from "./Services/Services";
 
+/** A link opens a page at its top. The browser handles its Back button itself. */
+function useScrollToTop() {
+  const { key } = useLocation();
+  const navigationType = useNavigationType();
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [key, navigationType]);
+}
+
 export default function App() {
+  useScrollToTop();
+
   return (
     <div className="App">
       <Navigation />

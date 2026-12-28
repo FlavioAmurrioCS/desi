@@ -21,6 +21,9 @@
     box-shadow: none;
     border: none;
     max-width: 300px;
+    // Keeps the shape. The size in the HTML reserves the space before the image
+    // loads, so the page doesn't shift.
+    height: auto;
   }
   .title-card {
     @extend .centered-block;

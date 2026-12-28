@@ -51,6 +51,7 @@ fails if:
 - a phone, fax, or email link is malformed
 - a button does nothing or cannot be reached
 - an image does not load, or the console shows an error
+- a link opens a page below its top, or does not close the phone menu
 
 It also clicks buttons that appear later, such as the one in the contact form.
 CI runs this before each deploy. After it, CI checks the published site the same
