@@ -14,9 +14,11 @@ export const WIDTHS = [
 ];
 
 /** Where text and boxes run out of room first. */
-export const SMALL_PHONES = [
+export const TIGHT_WIDTHS = [
   { name: "320 px phone", width: 320, height: 568 },
   { name: "360 px phone", width: 360, height: 640 },
+  // The narrowest window with the desktop layout.
+  { name: "992 px desktop", width: 992, height: 900 },
 ];
 
 export async function launch(): Promise<Browser> {

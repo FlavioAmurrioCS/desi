@@ -1,4 +1,5 @@
 import constants from "../constants";
+import LongText from "../LongText";
 
 import lamp from "../../img/hanging-lamp.png";
 
@@ -14,7 +15,7 @@ export default function StatementPurpose() {
         </h1>
       </div>
       <div className="body">
-        <p className="line-break">{constants.STATMENT_PURPOSE}</p>
+        <LongText>{constants.STATMENT_PURPOSE}</LongText>
       </div>
     </div>
   );

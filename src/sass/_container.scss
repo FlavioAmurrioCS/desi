@@ -196,6 +196,11 @@
     width: auto;
     top: 10%;
     left: 35%;
+    // Ends where the section below ends. Crops the left side, since the right
+    // side has the words in the photo.
+    max-width: 65%;
+    object-fit: cover;
+    object-position: right;
   }
 }
 
@@ -280,11 +285,12 @@
       border: 3px solid $darkblue;
     }
     .subtitle {
-      text-align: center;
-      margin-top: 5%;
+      margin: 5% auto 0;
     }
     .pretend-footer {
-      text-align: center;
+      @extend .container-width;
+      margin: 0 auto;
+      padding: 3em 0;
       a {
         @include font-component($darkblue);
         text-decoration: underline;

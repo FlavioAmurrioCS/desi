@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import axe, { type AxeResults, type NodeResult } from "axe-core";
-import { basePath, findPaths, launch, openSite, SMALL_PHONES, WIDTHS } from "./browser.ts";
+import { basePath, findPaths, launch, openSite, TIGHT_WIDTHS, WIDTHS } from "./browser.ts";
 import { inspect, listViews, openView, viewName } from "./compare/capture.ts";
 import { finish, inParallel, note, type Places } from "./problems.ts";
 
@@ -40,7 +40,7 @@ let summary: string;
 try {
   const site = await openSite(browser, folder);
   const base = basePath(folder);
-  const views = listViews(await findPaths(site, base), base, [...SMALL_PHONES, ...WIDTHS]);
+  const views = listViews(await findPaths(site, base), base, [...TIGHT_WIDTHS, ...WIDTHS]);
   await inParallel(views, async (view) => {
     const page = await openView(site, view);
     // The dialog fades in on a timer, and half-faded text has other colors.
