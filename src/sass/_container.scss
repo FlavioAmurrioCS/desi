@@ -313,7 +313,12 @@
         background-color: transparent;
 
         .overlay {
-          background-color: rgba($darkblue, 0.22);
+          // Darkest behind the address, so it stays readable on a bright photo.
+          background: linear-gradient(
+            rgba($darkblue, 0.1) 15%,
+            rgba($darkblue, 0.7) 38% 62%,
+            rgba($darkblue, 0.1) 85%
+          );
           height: 100%;
           width: 100%;
           top: 0;
@@ -436,6 +441,8 @@
     position: relative;
     width: 50%;
     @include bg-img-full($contact-us-img, $size: cover);
+    // Darkens the photo, so the text stays readable on the bright lamps.
+    box-shadow: inset 0 0 0 100vmax rgba(black, 0.55);
     span {
       text-align: center;
       position: absolute;
