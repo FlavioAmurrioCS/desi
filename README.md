@@ -74,7 +74,7 @@ through a changed page with only the keyboard too.
 ## Previews
 
 Each pull request gets its own copy of the site, such as
-`desi-electric-pr-20.surge.sh`. The pull request comment links to it and to the
+`desi-electric-pr-20.surge.sh`. CI adds a comment with links to it and to the
 visual comparison. Anyone with the link can open it, and search engines skip it.
 Closing the pull request removes it.
 
