@@ -3,6 +3,7 @@ import { PNG } from "pngjs";
 import { viewName, type Capture, type View } from "./capture.ts";
 
 export interface Result {
+  view: View;
   name: string;
   /** Share of the picture that changed, from 0 to 1. */
   changed: number;
@@ -72,7 +73,7 @@ export function compareView(
   const name = viewName(view);
   if (before instanceof Error && after instanceof Error) {
     add(existing, "Could not capture", after.message, name);
-    return { name, changed: 0, notes: [] };
+    return { view, name, changed: 0, notes: [after.message] };
   }
   if (before instanceof Error || after instanceof Error) {
     const notes = [
@@ -80,6 +81,7 @@ export function compareView(
       ...(after instanceof Error ? [`Could not capture after: ${after.message}`] : []),
     ];
     return {
+      view,
       name,
       changed: 1,
       before: before instanceof Error ? undefined : before.image,
@@ -110,6 +112,7 @@ export function compareView(
 
   const { changed, difference, note } = compareImages(before.image, after.image);
   return {
+    view,
     name,
     changed,
     before: before.image,
@@ -118,6 +121,8 @@ export function compareView(
     notes: note ? [note] : [],
   };
 }
+
+const count = (number: number, noun: string) => `${number} ${noun}${number === 1 ? "" : "s"}`;
 
 export function percent(share: number): string {
   if (share > 0 && share < 0.001) return "under 0.1%";
@@ -155,7 +160,7 @@ export function toMarkdown(changed: Result[], findings: Findings, existing: Find
     if (group.size > 0) lines.push("", `**${title}**`, "");
     for (const [change, { items, views }] of group) {
       const examples = shorten(items, 3).map(code).join(", ");
-      lines.push(`- ${code(change)} in ${views.size} views: ${examples}`);
+      lines.push(`- ${code(change)} in ${count(views.size, "view")}: ${examples}`);
     }
   }
   return lines.join("\n");
@@ -164,7 +169,7 @@ export function toMarkdown(changed: Result[], findings: Findings, existing: Find
 /** The full report, as one file with the pictures inside. */
 export function toHtml(
   title: string,
-  total: number,
+  results: Result[],
   changed: Result[],
   findings: Findings,
   existing: Findings,
@@ -181,13 +186,29 @@ export function toHtml(
   const describeFinding = ([change, { items, views }]: [
     string,
     { items: Set<string>; views: Set<string> },
-  ]) => `<details><summary><b>${escape(change)}</b> (${items.size} items, ${views.size} views)</summary>
+  ]) => `<details><summary><b>${escape(change)}</b> (${count(items.size, "item")}, ${count(views.size, "view")})</summary>
       <div class="columns"><div>${list(shorten(items, 40))}</div><div>${list([...views])}</div></div></details>`;
   const views = changed.map(
     (result) =>
       `<details open><summary><b>${escape(result.name)}</b> (${percent(result.changed)} changed)</summary>
       ${result.notes.length > 0 ? list(result.notes) : ""}
       <div class="columns">${picture("Before", result.before)}${picture("After", result.after)}${picture("Difference, in red", result.difference)}</div></details>`,
+  );
+  // The same page at every width, side by side.
+  const unchanged = Map.groupBy(
+    results.filter((result) => result.changed === 0),
+    ({ view }) => (view.open ? `${view.path}, ${view.open} open` : view.path),
+  );
+  const pages = [...unchanged].map(
+    ([page, sizes]) =>
+      `<details open><summary><b>${escape(page)}</b></summary>
+      <div class="columns">${sizes
+        .map(({ view, after, notes }) =>
+          after
+            ? picture(view.size.name, after)
+            : `<figure><figcaption>${view.size.name}</figcaption><p>${escape(notes.join(". "))}</p></figure>`,
+        )
+        .join("")}</div></details>`,
   );
   return `<!doctype html>
 <html lang="en">
@@ -203,10 +224,11 @@ export function toHtml(
   img { max-width: 100%; border: 1px solid #ccc; }
 </style>
 <h1>${escape(title)}</h1>
-<p>${describe(changed, total)}. The largest change comes first.</p>
+<p>${describe(changed, results.length)}.</p>
 ${section("Text and layout", findings)}
-${views.length > 0 ? `<h2>Pictures</h2>${views.join("\n")}` : ""}
+${views.length > 0 ? `<h2>Changed views, largest change first</h2>${views.join("\n")}` : ""}
 ${section("Problems that were already there", existing)}
+${pages.length > 0 ? `<h2>Unchanged views</h2>${pages.join("\n")}` : ""}
 </html>
 `;
 }

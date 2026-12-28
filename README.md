@@ -27,7 +27,8 @@ This builds `main` and your current files, and takes screenshots of every page
 at phone, tablet, and desktop widths. It also opens the menu and the contact
 dialog. `compare-report/report.html` shows each view that changed, before and
 after, with the differences in red. It also lists changed text styles and
-anything that sticks out of the window.
+anything that sticks out of the window. The unchanged views come last, with the
+widths side by side.
 
 - `vp run compare --base <commit>` compares with another commit, or with a
   folder that has a finished build.

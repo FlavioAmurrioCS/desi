@@ -105,7 +105,7 @@ async function main(): Promise<void> {
     const report = path.join(output, "report.html");
     writeFileSync(
       report,
-      toHtml(`Changes since ${baseName}`, views.length, changed, findings, existing),
+      toHtml(`Changes since ${baseName}`, results, changed, findings, existing),
     );
     for (const result of changed) {
       const name = result.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-/, "");
