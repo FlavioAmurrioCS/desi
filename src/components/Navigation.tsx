@@ -14,7 +14,7 @@ export default function Navigation() {
 
   return (
     <nav className={home === otherUrl ? "nav-alt" : ""}>
-      <Navbar color="faded" expand="md">
+      <Navbar color="faded" expand="lg">
         <NavbarToggler onClick={toggle} className="mr-2 navbar-dark" />
 
         <Collapse isOpen={isOpen} navbar>
@@ -22,7 +22,7 @@ export default function Navigation() {
             {/* ONLY APPEARS ON HOMEPAGE */}
             <div className={home === otherUrl ? "d-none" : "align-left"}>
               <NavbarBrand
-                className={home === otherUrl ? "" : "d-none d-md-flex div-brand-alt"}
+                className={home === otherUrl ? "" : "d-none d-lg-flex div-brand-alt"}
                 href={import.meta.env.BASE_URL}
               >
                 <img
@@ -30,7 +30,8 @@ export default function Navigation() {
                   src={constants.COMPANY_LOGO}
                   alt={constants.COMPANY_TITLE}
                 />
-                <p>{constants.COMPANY_TITLE}</p>
+                {/* The menu needs this room below 1200 px. */}
+                <p className="d-none d-xl-block">{constants.COMPANY_TITLE}</p>
               </NavbarBrand>
             </div>
 
@@ -43,7 +44,7 @@ export default function Navigation() {
                 <Link to="/services">What We Do</Link>
               </NavItem>
               <NavbarBrand
-                className={home === otherUrl ? "div__brand d-none d-md-block" : "d-none"}
+                className={home === otherUrl ? "div__brand d-none d-lg-block" : "d-none"}
                 href={import.meta.env.BASE_URL}
               >
                 <img

@@ -1,6 +1,11 @@
 @import "./variables";
 @import "./mixins";
 @import "./abstract";
+
+// The menu is behind a button up to this width. Matches expand="lg" in
+// Navigation.tsx.
+$menu-button: 991.98px;
+
 nav {
   position: fixed;
   background-color: $darkblue;
@@ -21,9 +26,6 @@ nav {
     position: relative;
     width: 100%;
     justify-content: space-between;
-    @media screen and (max-width: 768px) {
-      overflow-x: scroll;
-    }
   }
   .navbar-brand {
     // Bootstrap 5.3 sets its own dark color here.
@@ -35,7 +37,7 @@ nav {
     padding: 0;
     margin: 1em !important;
   }
-  .navbar-expand-md .navbar-collapse {
+  .navbar-expand-lg .navbar-collapse {
     background-color: $darkblue;
     justify-content: flex-end;
   }
@@ -80,9 +82,41 @@ nav {
       width: 70%;
     }
   }
+  // Text grows with the window height, so the menu can need more room than its
+  // breakpoint gives it. The links keep theirs, and the company name wraps.
+  @media screen and (min-width: 992px) {
+    .align-left {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .align-right {
+      flex: none;
+      white-space: nowrap;
+    }
+    .div-brand-alt {
+      white-space: normal;
+      p {
+        font-size: min(1em, 18px);
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+    }
+  }
+  // In the open menu, the whole box is the button and its text is centered.
+  @media screen and (max-width: $menu-button) {
+    .btn__contact > div {
+      height: 100%;
+    }
+    .contact-btn {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      text-align: center;
+    }
+  }
   .align-right {
     @include flex($direction: row);
-    @media screen and (max-width: 425px) {
+    @media screen and (max-width: $menu-button) {
       padding: 1em;
       @include flex($direction: column, $horizontal-pos: center);
       .nav-item {
@@ -95,7 +129,7 @@ nav {
   }
   .centered-nav {
     @include flex($direction: row);
-    @media screen and (max-width: 425px) {
+    @media screen and (max-width: $menu-button) {
       padding: 1em;
       @include flex($direction: column, $horizontal-pos: center);
       .nav-item {
