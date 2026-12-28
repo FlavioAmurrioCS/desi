@@ -416,10 +416,13 @@
   .modal-body {
     margin: 0;
     padding: 0;
-    height: 80vh;
+    // Grows with the form, so nothing spills out in a short window.
+    min-height: 80vh;
+    align-content: stretch;
   }
   .address-container {
-    height: 100%;
+    flex-grow: 1;
+    min-height: 260px;
     position: relative;
     width: 50%;
     @include bg-img-full($contact-us-img, $size: cover);
