@@ -8,6 +8,9 @@ import { basePath, findPaths, launch, openSite, ORIGIN, visit, WIDTHS } from "./
 
 const PAGES_AT_ONCE = 6;
 const NOT_FOUND = /page not found/i;
+// Chrome opens one email app per click, and counts that for all tabs together.
+// The tabs here click at the same time, so some of them get this message.
+const EMAIL_APP_BLOCKED = /^Not allowed to launch 'mailto:' because a user gesture is required/;
 
 /** Each problem, with every place it appears in. */
 const problems = new Map<string, Set<string>>();
@@ -47,7 +50,7 @@ async function open(site: BrowserContext, pathname: string, size: (typeof WIDTHS
   const place = `${pathname} ${size.name}`;
   page.on("pageerror", (error) => note(problems, `Script error: ${error.message}`, place));
   page.on("console", (message) => {
-    if (message.type() !== "error") return;
+    if (message.type() !== "error" || EMAIL_APP_BLOCKED.test(message.text())) return;
     const { url } = message.location();
     note(problems, `Console error: ${message.text()} ${url}`.trim(), place);
   });
