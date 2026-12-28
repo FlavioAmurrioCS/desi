@@ -7,7 +7,13 @@ export default function Hero() {
     <div className="hero__container">
       <div className="container__inner">
         <Reveal from={{ opacity: 0, y: "-100%" }} duration={1000}>
-          <img src={receptionUp} className="hero__prop-img" alt="Line art reception table" />
+          <img
+            src={receptionUp}
+            width={1144}
+            height={573}
+            className="hero__prop-img"
+            alt="Line art reception table"
+          />
         </Reveal>
 
         <Reveal from={{ opacity: 0 }} duration={1000}>
@@ -20,7 +26,13 @@ export default function Hero() {
           </div>
         </Reveal>
         <Reveal from={{ opacity: 0, y: "100%" }} duration={1000}>
-          <img src={receptionDown} className="hero__prop-img" alt="Line art reception table" />
+          <img
+            src={receptionDown}
+            width={1443}
+            height={722}
+            className="hero__prop-img"
+            alt="Line art reception table"
+          />
         </Reveal>
       </div>
     </div>

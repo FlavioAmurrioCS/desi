@@ -5,12 +5,19 @@ import ContactUsModal from "./ContactUsModal";
 import constants from "./constants";
 
 export default function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { pathname: otherUrl, key: visit } = useLocation();
 
+  const [isOpen, setIsOpen] = useState(false);
   const toggle = () => setIsOpen(!isOpen);
 
+  // Choosing a page closes the menu.
+  const [lastVisit, setLastVisit] = useState(visit);
+  if (visit !== lastVisit) {
+    setLastVisit(visit);
+    setIsOpen(false);
+  }
+
   const home = "/";
-  const otherUrl = useLocation().pathname;
 
   return (
     <nav className={home === otherUrl ? "nav-alt" : ""}>
