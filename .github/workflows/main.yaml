@@ -63,38 +63,52 @@ jobs:
       - run: vp install --frozen-lockfile
       # GitHub Pages serves the site from /desi/. A custom domain needs no --base.
       - run: vp run build --base=/desi/
-      # Pages serves 404.html for unknown paths, so links such as /desi/about load the app.
-      - run: cp dist/index.html dist/404.html
-      # Checks the files that get published, so a broken link stops the deploy.
+      # Checks the files that get published, so a broken link stops publish.yaml.
       - run: vp run check-links --report "$RUNNER_TEMP/pr-report/links.json"
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
       - run: vp run check-accessibility --report "$RUNNER_TEMP/pr-report/accessibility.json"
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
+      # publish.yaml puts this at /desi/prs/<number>/, next to the site.
+      - if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE: /desi/prs/${{ github.event.pull_request.number }}/
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          vp build --outDir preview --base="$BASE"
+          # Search engines must skip the preview.
+          sed -i 's|<head>|<head><meta name="robots" content="noindex">|' preview/index.html
+          vp run page-files preview
+      - if: ${{ github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-${{ github.event.pull_request.number }}
+          path: preview
+          retention-days: 90
+      - if: ${{ github.event_name == 'pull_request' }}
+        env:
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+          URL: https://flavioamurriocs.github.io/desi/prs/${{ github.event.pull_request.number }}/
+        run: |
+          if [ "$FORK" = true ]; then
+            status=skipped
+            summary="Not published, because the pull request comes from a fork"
+          else
+            status=success
+            summary="[Open the site]($URL) · [See what changed](${URL}report.html)"
+            summary="$summary · ready a minute or two after the checks pass"
+          fi
+          mkdir -p "$RUNNER_TEMP/pr-report"
+          jq -n --arg status "$status" --arg summary "$summary" \
+            '{version: 1, id: "preview", title: "Preview", order: 1} + $ARGS.named' \
+            > "$RUNNER_TEMP/pr-report/preview.json"
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pr-report-site
           path: ${{ runner.temp }}/pr-report
           if-no-files-found: ignore
-          retention-days: 1
-      # The preview is served from its own address, so it needs no --base. Search
-      # engines must skip it, and Surge serves 200.html for unknown paths.
-      - if: ${{ github.event_name == 'pull_request' }}
-        run: |
-          vp build --outDir preview
-          sed -i 's|<head>|<head><meta name="robots" content="noindex">|' preview/index.html
-          cp preview/index.html preview/200.html
-      - if: ${{ github.event_name == 'pull_request' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: preview
-          path: preview
-          retention-days: 1
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: dist
           retention-days: 1
   compare:
     # Shows what the PR changes on every page. It never blocks merging, since
@@ -121,6 +135,12 @@ jobs:
           path: compare-report/report.html
           archive: false
           retention-days: 14
+      # The same report again, for the preview.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-report-${{ github.event.pull_request.number }}
+          path: compare-report/report.html
+          retention-days: 90
       - name: Write the section of the PR comment
         env:
           REPORT_URL: ${{ steps.upload.outputs.artifact-url }}
@@ -134,82 +154,10 @@ jobs:
           name: pr-report-compare
           path: ${{ runner.temp }}/pr-report
           retention-days: 1
-  preview:
-    # Publishes the PR's site at its own address. preview-cleanup.yaml removes it.
-    # Forks don't get the token. This job only uploads the files that build made.
-    needs: [build, compare]
-    if: >-
-      ${{ !cancelled() && needs.build.result == 'success'
-      && github.event_name == 'pull_request'
-      && github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read # to skip a PR that was closed in the meantime
-    concurrency:
-      group: preview-${{ github.event.pull_request.number }}
-      cancel-in-progress: false
-    env:
-      DOMAIN: desi-electric-pr-${{ github.event.pull_request.number }}.surge.sh
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        with:
-          install_args: node pnpm viteplus
-      - run: vp install --frozen-lockfile --ignore-scripts
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: preview
-          path: ${{ runner.temp }}/site/preview
-      # The preview is still useful when the comparison failed.
-      - continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: report.html
-          path: ${{ runner.temp }}/site/preview
-      - name: Publish the preview
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/pr-report"
-          section() {
-            jq -n --arg status "$1" --arg summary "$2" \
-              '{version: 1, id: "preview", title: "Preview", order: 1} + $ARGS.named' \
-              > "$RUNNER_TEMP/pr-report/preview.json"
-          }
-          if [ -z "$SURGE_TOKEN" ]; then
-            section skipped "Not published, because the SURGE_TOKEN secret is missing"
-            exit 0
-          fi
-          if [ "$(gh pr view "$PR_URL" --json state --jq .state)" != OPEN ]; then
-            exit 0
-          fi
-          # Not in the repository, whose CNAME file names the live site.
-          surge="$PWD/node_modules/.bin/surge"
-          cd "$RUNNER_TEMP/site"
-          "$surge" ./preview "$DOMAIN"
-          curl -fsS --retry 5 --retry-all-errors -o /dev/null "https://$DOMAIN/about"
-          links="[Open the site](https://$DOMAIN)"
-          if [ -f preview/report.html ]; then
-            links="$links · [See what changed](https://$DOMAIN/report.html)"
-          fi
-          section success "$links"
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: pr-report-preview
-          path: ${{ runner.temp }}/pr-report
-          if-no-files-found: ignore
-          retention-days: 1
   report:
     # Waits for every other job, so their results go into one comment, and
     # still reports when they fail. Its last step is the check main requires.
-    needs: [pending, lint, build, compare, preview] # add every other job except deploy
+    needs: [pending, lint, build, compare] # add every other job
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -227,8 +175,8 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           NEEDS: ${{ toJSON(needs) }}
-        # The deleted jobs only inform, so they don't count.
-        run: jq -e 'del(.pending, .compare, .preview) | all(.[]; .result == "success")' <<< "$NEEDS"
+        # pending only posts a notice and compare only informs, so they don't count.
+        run: jq -e 'del(.pending, .compare) | all(.[]; .result == "success")' <<< "$NEEDS"
   cancelled:
     # report doesn't start in a cancelled run, so this job changes the notice.
     # After a newer push, the new run waits for it and then posts its own.
@@ -244,20 +192,3 @@ jobs:
       - uses: FlavioAmurrioCS/actions/sticky-comment@8b0c53c088ab4469497a5975506a29bc00125776 # v1.9.0
         with:
           state: cancelled
-  deploy:
-    needs: [report]
-    # Without cancelled(), GitHub skips this job because pending is skipped on main.
-    if: >-
-      ${{ !cancelled() && needs.report.result == 'success'
-      && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write # publish the site
-      id-token: write # deploy-pages proves which workflow built it
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

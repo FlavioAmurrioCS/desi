@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+name: Publish
+# Publishes main and a preview of every open pull request to GitHub Pages. Each
+# run puts everything together again, so closed pull requests disappear and
+# runs can't overwrite each other's previews.
+#
+# These triggers run with write access, also for pull requests. That is safe
+# here: the code always comes from main, and the previews are finished files
+# that are only copied.
+on: # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  pull_request_target:
+    types: [closed]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read # download the previews
+      contents: read
+      pull-requests: read # list the open pull requests
+      pages: write # publish the site
+      id-token: write # deploy-pages proves which workflow built it
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # The newest commit on main may still be waiting for its checks.
+      - id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha="$(gh run list --workflow main.yaml --branch main --event push --status success \
+            --limit 1 --json headSha --jq '.[0].headSha')"
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ steps.main.outputs.sha }}
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm viteplus
+          cache: false # a pull request could have changed what is in the cache
+      - run: vp install --frozen-lockfile
+      # GitHub Pages serves the site from /desi/. A custom domain needs no --base.
+      - run: vp run build --base=/desi/
+      - run: vp run page-files dist
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
+      - run: vp run add-previews dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "add-previews": "node scripts/add-previews.ts",
     "browser": "playwright-core install --only-shell chromium",
     "check-accessibility": "node scripts/check-accessibility.ts",
     "check-links": "node scripts/check-links.ts",
@@ -12,8 +13,9 @@
     "build": "tsc -b && vp build",
     "lint": "vp lint",
     "preview": "vp preview",
+    "page-files": "node scripts/page-files.ts",
     "prepare": "vp config",
-    "surge-deploy": "tsc -b && vp build && cp dist/index.html dist/200.html && surge dist www.desielectric.com"
+    "surge-deploy": "tsc -b && vp build && cp dist/index.html dist/200.html && vpx surge dist www.desielectric.com"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
@@ -35,7 +37,6 @@
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
     "sass": "^1.109.0",
-    "surge": "^0.59.0",
     "typescript": "~7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
