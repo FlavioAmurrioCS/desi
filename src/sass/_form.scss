@@ -22,6 +22,13 @@
     display: inline-block;
     color: $darkblue;
   }
+  // Two fields don't fit side by side on a phone, so each one gets a full row.
+  @media screen and (max-width: 29.98em) {
+    label,
+    input {
+      width: 100%;
+    }
+  }
 }
 
 .checkbox {
@@ -45,6 +52,10 @@
   border-radius: 0px !important;
   background-color: $darkblue !important;
   @include font-component($icewhite, $body-fontsize, center, uppercase);
+  // Keeps the text on one line.
+  @media screen and (max-width: 29.98em) {
+    width: auto;
+  }
 }
 
 .subject-type {

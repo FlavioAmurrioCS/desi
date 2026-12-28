@@ -23,7 +23,8 @@
 
 .add-services-container {
   .card {
-    padding: 2em;
+    // Less room at the sides on phones, so long words stay in one piece.
+    padding: 2em min(2em, 6vw);
     background-color: $darkblue;
     color: $icewhite;
     border-radius: 0;
