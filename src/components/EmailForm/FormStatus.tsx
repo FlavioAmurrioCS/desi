@@ -1,17 +1,13 @@
 type FormStatusProps = {
   status: boolean;
 };
-export function FormStatus({ status }: FormStatusProps): JSX.Element {
+export function FormStatus({ status }: FormStatusProps) {
   if (status === true) {
     return (
       <div className="form-status">
         <h2>Thank You!</h2>
 
-        <svg
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 130.2 130.2"
-        >
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
           <circle
             className="path circle"
             fill="none"
@@ -41,10 +37,7 @@ export function FormStatus({ status }: FormStatusProps): JSX.Element {
     return (
       <div className="form-status">
         <h2>Form not senth</h2>
-        <p>
-          Seems there has been an error on the server-side. Refresh and try
-          again.
-        </p>
+        <p>Seems there has been an error on the server-side. Refresh and try again.</p>
       </div>
     );
   } else {

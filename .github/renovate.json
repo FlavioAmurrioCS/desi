@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>FlavioAmurrioCS/renovate-config"],
+  "enabledManagers": ["copier", "github-actions", "mise", "npm", "pre-commit"],
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "minimumReleaseAgePackageManagerSync": true,
+  "packageRules": [
+    {
+      "description": "Update the Vite+ CLI (mise) with the vite-plus and vite catalog entries",
+      "matchDepNames": ["viteplus", "vite-plus", "vite"],
+      "groupName": "Vite+",
+      "groupSlug": "vite-plus"
+    },
+    {
+      "description": "Vite+ needs Sass 1.x",
+      "matchDepNames": ["sass"],
+      "allowedVersions": "<2"
+    }
+  ]
+}

@@ -1,15 +1,14 @@
-import React from "react";
-import ReactDOM from "react-dom";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter as Router } from "react-router-dom";
 import App from "./components/App";
 
-ReactDOM.render(
-  <React.StrictMode>
-    <Router>
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Router basename={import.meta.env.BASE_URL}>
       <App />
     </Router>
-  </React.StrictMode>,
-  document.getElementById("root")
+  </StrictMode>,
 );

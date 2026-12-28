@@ -1,6 +1,3 @@
-import React from "react";
-import { Button } from "reactstrap";
-import { FaAngleDoubleDown } from "react-icons/fa";
 import constants from "../constants";
 
 import lamp from "../../img/hanging-lamp.png";

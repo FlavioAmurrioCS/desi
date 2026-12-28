@@ -1,14 +1,7 @@
 export const serviceData = [
   {
     categoryTitle: "Build Outs",
-    services: [
-      "Office",
-      "Retail",
-      "Industrial",
-      "Goverment",
-      "Secure Rooms",
-      "White Boxes",
-    ],
+    services: ["Office", "Retail", "Industrial", "Goverment", "Secure Rooms", "White Boxes"],
   },
   {
     categoryTitle: "High Voltage",

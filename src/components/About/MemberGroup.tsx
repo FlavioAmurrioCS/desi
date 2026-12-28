@@ -1,13 +1,5 @@
-import {
-  Button,
-  Card,
-  CardImg,
-  CardTitle,
-  CardBody,
-  CardSubtitle,
-} from "reactstrap";
+import { Card, CardImg, CardTitle, CardBody, CardSubtitle } from "reactstrap";
 import { Link } from "react-router-dom";
-import { FaAngleDoubleUp } from "react-icons/fa";
 import items from "./MembersData";
 import placeholder from "../../img/person_placeholder.svg";
 
@@ -28,11 +20,7 @@ export default function MemberGroup() {
           >
             <Card className="member-title-card scale-up">
               <div className="cardimage-container">
-                <CardImg
-                  width="100%"
-                  src={member.src || placeholder}
-                  alt={member.memberName}
-                />
+                <CardImg width="100%" src={member.src || placeholder} alt={member.memberName} />
               </div>
               <CardBody>
                 <CardTitle>{member.memberName}</CardTitle>

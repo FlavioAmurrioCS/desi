@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+name: CI
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  # Start a run by hand with `gh workflow run`.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  pending:
+    # Says in the PR comment that this run is in progress, until report
+    # replaces that with the results. It doesn't check out the PR, whose code
+    # must not run with a write token.
+    if: ${{ github.event_name == 'pull_request' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # sticky-comment edits one PR comment in place
+    steps:
+      - uses: FlavioAmurrioCS/actions/sticky-comment@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
+        with:
+          state: pending
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # changelog-check compares with origin/main
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: vale sync
+      - uses: FlavioAmurrioCS/actions/pre-commit@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-report-lint
+          path: ${{ runner.temp }}/pr-report
+          if-no-files-found: ignore
+          retention-days: 1
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Only the build tools. Versions come from .config/mise/config.toml.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm viteplus
+      - run: vp install --frozen-lockfile
+      - run: vp check
+      # GitHub Pages serves the site from /desi/. A custom domain needs no --base.
+      - run: vp run build --base=/desi/
+      # Pages serves 404.html for unknown paths, so links such as /desi/about load the app.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 1
+  report:
+    # Waits for every other job, so their results go into one comment, and
+    # still reports when they fail. Its last step is the check main requires.
+    needs: [pending, lint] # add every other job
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write # sticky-comment edits one PR comment in place
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pr-report-*
+          path: ${{ runner.temp }}/pr-report
+      - if: ${{ !cancelled() }}
+        uses: FlavioAmurrioCS/actions/sticky-comment@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
+      - name: Every job passed
+        if: ${{ !cancelled() }}
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        # pending only posts a notice, so its result doesn't count.
+        run: jq -e 'del(.pending) | all(.[]; .result == "success")' <<< "$NEEDS"
+  cancelled:
+    # report doesn't start in a cancelled run, so this job changes the notice.
+    # After a newer push, the new run waits for it and then posts its own.
+    needs: report
+    if: >-
+      ${{ github.event_name == 'pull_request'
+      && (cancelled() || needs.report.result == 'cancelled') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # sticky-comment edits one PR comment in place
+    steps:
+      - uses: FlavioAmurrioCS/actions/sticky-comment@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
+        with:
+          state: cancelled
+  deploy:
+    needs: [report]
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # publish the site
+      id-token: write # deploy-pages proves which workflow built it
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

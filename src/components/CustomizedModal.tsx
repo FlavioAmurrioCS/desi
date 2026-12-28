@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from "reactstrap";
-import CarouselWThumbnail from "./CarouselWThumbnail";
+import { useState } from "react";
+import { Button } from "reactstrap";
 
 type CustomizedModalProps = {
   background: string;
@@ -16,15 +15,8 @@ type CustomizedModalProps = {
 };
 export default function CustomizedModal({
   background,
-  amountFunded,
   buttonImage,
-  images,
   buttonTitle,
-  modelTitle,
-  modelSubtitle,
-  requestedBy,
-  location,
-  details,
 }: CustomizedModalProps) {
   const [modal, setModal] = useState(false);
 
@@ -36,13 +28,6 @@ export default function CustomizedModal({
   const companyIcon = {
     backgroundImage: `url(${background})`,
   };
-
-  let amountFundedElement: JSX.Element = (
-    <div>
-      <h4>Amount Funded</h4>
-      <p>{amountFunded}</p>
-    </div>
-  );
 
   return (
     <div>
@@ -68,7 +53,7 @@ export default function CustomizedModal({
             <p>{requestedBy}</p>
             <h4>Location</h4>
             <p>{location}</p>
-            {amountFunded !== undefined ? amountFundedElement : ""}
+            {amountFunded !== undefined && (<div><h4>Amount Funded</h4><p>{amountFunded}</p></div>)}
             <h4>Project Details</h4>
             <p>{details}</p>
           </div>

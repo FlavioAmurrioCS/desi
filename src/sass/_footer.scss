@@ -20,11 +20,7 @@
   .footer__links {
     a {
       padding: 0 2em;
-      @include font-component(
-        $icewhite,
-        $alignment: center,
-        $transform: uppercase
-      );
+      @include font-component($icewhite, $alignment: center, $transform: uppercase);
     }
   }
   .footer__contact {
