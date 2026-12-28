@@ -1,4 +1,4 @@
-import CustomizedModal from "../CustomizedModal";
+import ProjectTile from "./ProjectTile";
 import fundedWork from "./FundedData";
 
 export default function FundedWork() {
@@ -7,18 +7,11 @@ export default function FundedWork() {
       <h3>Funded Projects</h3>
       <div className="project-gallery fundedWork-gallery">
         {fundedWork.map((project, i) => (
-          <CustomizedModal
+          <ProjectTile
             key={i}
-            buttonTitle={project.locationTitle}
-            buttonImage={project.btnImage}
-            background={project.images[0]}
-            amountFunded={project.amountFunded}
-            modelTitle={project.locationFull}
-            modelSubtitle={project.dateSpanded}
-            images={project.images}
-            requestedBy={project.requestedBy}
-            location={project.locationFull}
-            details={project.details}
+            className="fundedWorkIcon"
+            image={project.images[0]}
+            label={project.projectTitle}
           />
         ))}
       </div>

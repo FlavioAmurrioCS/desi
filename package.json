@@ -9,7 +9,7 @@
     "lint": "vp lint",
     "preview": "vp preview",
     "prepare": "vp config",
-    "surge-deploy": "tsc -b && vp build && vpx surge dist www.desielectric.com"
+    "surge-deploy": "tsc -b && vp build && cp dist/index.html dist/200.html && vpx surge dist www.desielectric.com"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",

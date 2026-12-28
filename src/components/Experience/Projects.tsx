@@ -1,5 +1,5 @@
 import projects from "./ProjectData";
-import CustomizedModal from "../CustomizedModal";
+import ProjectTile from "./ProjectTile";
 import constants from "../constants";
 
 export default function Projects() {
@@ -9,16 +9,12 @@ export default function Projects() {
       <p className="subtitle">{constants.PASTWORK_INTRO}</p>
       <div className="project-gallery">
         {projects.map((project, i) => (
-          <CustomizedModal
+          <ProjectTile
             key={i}
-            buttonTitle={project.locationTitle}
-            background={project.images[0]}
-            modelTitle={project.locationFull}
-            modelSubtitle={project.dateSpanded}
-            images={project.images}
-            requestedBy={project.requestedBy}
-            location={project.locationFull}
-            details={project.details}
+            className="project-btn"
+            image={project.images[0]}
+            label={project.locationTitle}
+            showLabel
           />
         ))}
       </div>

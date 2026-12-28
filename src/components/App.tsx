@@ -21,7 +21,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/members/:memberName" element={<MemberItem />} />
           <Route path="/experience" element={<Experience />} />
-          <Route element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
       <Footer />
