@@ -82,6 +82,26 @@ nav {
       width: 70%;
     }
   }
+  // Text grows with the window height, so the menu can need more room than its
+  // breakpoint gives it. The links keep theirs, and the company name wraps.
+  @media screen and (min-width: 992px) {
+    .align-left {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .align-right {
+      flex: none;
+      white-space: nowrap;
+    }
+    .div-brand-alt {
+      white-space: normal;
+      p {
+        font-size: min(1em, 18px);
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+    }
+  }
   // In the open menu, the whole box is the button and its text is centered.
   @media screen and (max-width: $menu-button) {
     .btn__contact > div {
