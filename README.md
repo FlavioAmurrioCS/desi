@@ -13,7 +13,7 @@ mise run setup  # install dependencies, vale styles and git hooks
 vp dev          # start the dev server
 vp check        # format, lint and type check
 vp run build    # type check and build into dist/
-mise run lint   # vp check and every pre-commit hook on every file
+mise run lint   # every pre-commit hook on every file
 ```
 
 ## Deployment

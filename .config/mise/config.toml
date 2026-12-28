@@ -44,5 +44,5 @@ description = "Install dependencies and the Vite+ git hooks"
 run = "vp install"
 
 [tasks.lint]
-description = "Run vp check and all pre-commit hooks on every file"
-run = ["vp check", "pre-commit run --all-files"]
+description = "Run all pre-commit hooks on every file"
+run = "pre-commit run --all-files"
