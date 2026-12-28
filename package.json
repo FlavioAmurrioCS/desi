@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "add-previews": "node scripts/add-previews.ts",
     "browser": "playwright-core install --only-shell chromium",
     "check-accessibility": "node scripts/check-accessibility.ts",
     "check-links": "node scripts/check-links.ts",
@@ -12,6 +13,7 @@
     "build": "tsc -b && vp build",
     "lint": "vp lint",
     "preview": "vp preview",
+    "page-files": "node scripts/page-files.ts",
     "prepare": "vp config",
     "surge-deploy": "tsc -b && vp build && cp dist/index.html dist/200.html && vpx surge dist www.desielectric.com"
   },

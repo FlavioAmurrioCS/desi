@@ -75,5 +75,10 @@ through a changed page with only the keyboard too.
 
 A push to `main` publishes the site to
 [GitHub Pages](https://flavioamurriocs.github.io/desi/), built with
-`--base=/desi/`. `vp run surge-deploy` publishes to
+`--base=/desi/`. The same workflow, `publish.yaml`, adds a preview of every open
+pull request and [a page that lists them](https://flavioamurriocs.github.io/desi/prs/).
+Anyone can open a preview, but search engines skip it. A preview goes away when
+its pull request closes, and forks never get one.
+
+`vp run surge-deploy` publishes to
 [the company domain](https://www.desielectric.com) by hand.

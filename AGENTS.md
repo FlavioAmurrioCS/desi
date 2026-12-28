@@ -61,7 +61,9 @@ tooling comes from the
 - `.vite-hooks/` holds the git hooks. They run `vp staged` and then pre-commit.
   Don't run `pre-commit install`, since Vite+ owns `core.hooksPath`.
 - `.config/mise/config.toml` pins every tool, and `mise.lock` locks them.
-- `.github/workflows/main.yaml` checks, builds, and deploys the site.
+- `.github/workflows/main.yaml` checks and builds the site. `publish.yaml` then
+  publishes `main` and a preview of every open pull request. It runs with write
+  access, so it must never run code from a pull request.
 
 ## Rules
 
