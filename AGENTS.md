@@ -53,6 +53,8 @@ tooling comes from the
   company details. Styles are in `src/sass/`.
 - `scripts/check-links.ts` checks every link and button of the build in `dist/`.
   Run `vp run build` and `vp run check-links` after changing one.
+- `scripts/check-accessibility.ts` checks the same build with axe. Run
+  `vp run check-accessibility` after changing markup or colors.
 - `scripts/compare/` compares screenshots of `main` and the current files. Run
   `vp run compare` after a visual change and look at the pictures in
   `compare-report/images/`.

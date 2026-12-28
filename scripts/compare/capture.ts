@@ -21,12 +21,12 @@ export function viewName(view: View): string {
   return `${view.path} ${view.size.name}${view.open ? `, ${view.open} open` : ""}`;
 }
 
-export function listViews(paths: string[]): View[] {
+export function listViews(paths: string[], base = "/"): View[] {
   return WIDTHS.flatMap((size): View[] => [
-    ...[...paths, "/no-such-page"].map((path) => ({ path, size })),
+    ...[...paths, `${base}no-such-page`].map((path) => ({ path, size })),
     // The home page has its own navigation bar, so open these there and on one
     // other page.
-    ...["/", "/about"].flatMap((path): View[] => [
+    ...[base, `${base}about`].flatMap((path): View[] => [
       ...(size.name !== "desktop" ? [{ path, size, open: "menu" as const }] : []),
       { path, size, open: "contact dialog" },
     ]),
@@ -45,7 +45,8 @@ async function screenshot(page: Page, fullPage: boolean): Promise<Buffer> {
   throw new Error("The page never stops changing");
 }
 
-export async function capture(site: BrowserContext, view: View): Promise<Capture> {
+/** Opens a page at a width, with its menu or dialog when the view has one. */
+export async function openView(site: BrowserContext, view: View): Promise<Page> {
   const page = await site.newPage();
   page.setDefaultTimeout(5000);
   try {
@@ -68,6 +69,16 @@ export async function capture(site: BrowserContext, view: View): Promise<Capture
       await document.fonts.ready;
       await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
     });
+    return page;
+  } catch (error) {
+    await page.close();
+    throw error;
+  }
+}
+
+export async function capture(site: BrowserContext, view: View): Promise<Capture> {
+  const page = await openView(site, view);
+  try {
     // The dialog covers the window, not the page.
     const image = await screenshot(page, view.open !== "contact dialog");
     return { image, ...(await page.evaluate(inspect)) };

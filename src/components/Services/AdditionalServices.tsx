@@ -9,14 +9,14 @@ export default function AdditionalServices() {
       <div className="service-card">
         <Card>
           <CardHeader>
-            <h1>A Comprehensive View of Our Services</h1>
+            <h2>A Comprehensive View of Our Services</h2>
             <p className="subtitle">Commercial Business Focus</p>
           </CardHeader>
           <CardBody>
             <div className="inner__row">
               {serviceData.map((category, i) => (
                 <div className="inner__col" key={i}>
-                  <h5>{category.categoryTitle}</h5>
+                  <h3>{category.categoryTitle}</h3>
                   <hr />
                   <ul>
                     {category.services.map((name, i) => (
@@ -33,7 +33,7 @@ export default function AdditionalServices() {
         </Card>
       </div>
       <div className="inner__row d-none d-lg-block">
-        <img src={workTogether} alt="Two men shaking hangs" />
+        <img src={workTogether} alt="Two men shaking hands" />
       </div>
     </div>
   );

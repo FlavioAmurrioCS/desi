@@ -2,9 +2,12 @@
 .confirmation-form-container {
   position: relative;
   padding: 30px;
-  h4 {
+  h3 {
     @include font-component($darkblue, $size: $subheading);
     font-weight: bold;
+  }
+  h3 + p {
+    margin-bottom: 1em;
   }
   input {
     border: 1px solid #707070;
@@ -17,6 +20,7 @@
   label {
     min-width: 50%;
     display: inline-block;
+    color: $darkblue;
   }
 }
 

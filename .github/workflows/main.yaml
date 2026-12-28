@@ -69,10 +69,13 @@ jobs:
       - run: vp run check-links --report "$RUNNER_TEMP/pr-report/links.json"
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
+      - run: vp run check-accessibility --report "$RUNNER_TEMP/pr-report/accessibility.json"
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pr-report-links
+          name: pr-report-site
           path: ${{ runner.temp }}/pr-report
           if-no-files-found: ignore
           retention-days: 1

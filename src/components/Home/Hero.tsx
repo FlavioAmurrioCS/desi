@@ -12,9 +12,9 @@ export default function Hero() {
 
         <Reveal from={{ opacity: 0 }} duration={1000}>
           <div className="title-card">
-            <p className="title">
+            <h1 className="title">
               <strong>Desi</strong> Electric
-            </p>
+            </h1>
             <hr className="title-divider"></hr>
             <p className="subtitle">DMV's Finest Electricians</p>
           </div>

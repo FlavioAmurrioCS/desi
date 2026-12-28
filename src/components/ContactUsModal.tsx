@@ -15,11 +15,11 @@ function ContactUsModal({ className = "contact-btn" }: { className?: string }) {
       <Button className={className} onClick={toggle}>
         Contact Us
       </Button>
-      <Modal className="project-modal" isOpen={modal} toggle={toggle}>
+      <Modal className="project-modal" isOpen={modal} toggle={toggle} labelledBy="contact-title">
         <ModalBody>
           <div className="address-container">
             <span>
-              <h3>Get in Touch</h3>
+              <h2 id="contact-title">Get in Touch</h2>
               <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
                 {" "}
                 <FaPhone /> {constants.COMPANY_PHONE}

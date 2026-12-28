@@ -1,33 +1,19 @@
 /// <reference lib="dom" />
 // Checks every link and button of the build in dist/. See README.md.
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import type { BrowserContext, Locator, Page } from "playwright-core";
 import { basePath, findPaths, launch, openSite, ORIGIN, visit, WIDTHS } from "./browser.ts";
+import { finish, inParallel, note, type Places } from "./problems.ts";
 
-const PAGES_AT_ONCE = 6;
 const NOT_FOUND = /page not found/i;
 // Chrome opens one email app per click, and counts that for all tabs together.
 // The tabs here click at the same time, so some of them get this message.
 const EMAIL_APP_BLOCKED = /^Not allowed to launch 'mailto:' because a user gesture is required/;
 
-/** Each problem, with every place it appears in. */
-const problems = new Map<string, Set<string>>();
-const externalLinks = new Map<string, Set<string>>();
-
-function note(list: Map<string, Set<string>>, key: string, place: string): void {
-  list.set(key, (list.get(key) ?? new Set()).add(place));
-}
-
-async function inParallel<T>(items: T[], work: (item: T) => Promise<void>): Promise<void> {
-  const queue = items.values();
-  await Promise.all(
-    Array.from({ length: PAGES_AT_ONCE }, async () => {
-      for (const item of queue) await work(item);
-    }),
-  );
-}
+const problems: Places = new Map();
+const externalLinks: Places = new Map();
 
 /** Waits until the page has not changed for half a second, and returns its content. */
 async function settle(page: Page): Promise<string> {
@@ -231,25 +217,4 @@ try {
   await browser.close();
 }
 
-const list = [...problems].map(([problem, places]) => ({
-  name: problem,
-  note: [...places].join(", "),
-}));
-for (const { name, note: places } of list) console.log(`✗ ${name}\n    on ${places}`);
-console.log(`${list.length === 0 ? "No problems" : `${list.length} problems`}: ${summary}`);
-if (values.report) {
-  mkdirSync(path.dirname(values.report), { recursive: true });
-  const status = list.length === 0 ? "success" : "failure";
-  writeFileSync(
-    values.report,
-    JSON.stringify({
-      version: 1,
-      id: "links",
-      title: "Links and buttons",
-      status,
-      summary: `${list.length} problems · ${summary}`,
-      items: list.map((item) => ({ ...item, status: "failure" })),
-    }),
-  );
-}
-if (list.length > 0) process.exitCode = 1;
+finish(problems, { id: "links", title: "Links and buttons", summary, file: values.report });

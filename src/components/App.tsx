@@ -14,7 +14,7 @@ export default function App() {
   return (
     <div className="App">
       <Navigation />
-      <div className="app-container">
+      <main className="app-container">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -23,7 +23,7 @@ export default function App() {
           <Route path="/experience" element={<Experience />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </div>
+      </main>
       <Footer />
     </div>
   );

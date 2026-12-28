@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 
 function Footer() {
   return (
-    <div className="footer">
+    <footer className="footer">
       <div className="footer__inner footer__navigation">
         <div className="footer__brand div__brand">
           <Link to="/">
@@ -54,7 +54,7 @@ function Footer() {
           </p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 
