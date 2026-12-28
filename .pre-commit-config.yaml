@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://www.schemastore.org/pre-commit-config.json
 ---
 default_install_hook_types: [pre-commit, commit-msg]
-# Vite+ runs these hooks from .vite-hooks and checks the source with `vp staged`,
-# so the vp-check hook is left out. The excluded files are generated.
+# Vite+ runs these hooks from .vite-hooks, after `vp staged`. The excluded files
+# are generated.
 exclude: ^(pnpm-lock\.yaml|\.config/mise/(mise\.lock|locks/.*))$
 repos:
   - repo: https://github.com/FlavioAmurrioCS/system-hooks
@@ -57,6 +57,7 @@ repos:
       - id: arbitre
       # - id: bash-syntax-check
       # - id: mise-fmt
+      - id: vp-check
       - id: mise-lock
       # - id: oxfmt-json
       # - id: oxfmt-yaml
