@@ -56,6 +56,21 @@ It also clicks buttons that appear later, such as the one in the contact form.
 CI runs this before each deploy. A weekly workflow adds `--external` to check
 links to other websites, which can break at any time.
 
+## Accessibility
+
+```sh
+vp run build
+vp run check-accessibility
+```
+
+This runs [axe](https://github.com/dequelabs/axe-core) on every page of the
+build. It opens the menu and the contact dialog too. The check fails on problems
+such as faint text or a field without a label.
+
+Lines that start with `?` need a look by eye, such as text on top of a photo.
+They don't fail the check. An automated check finds only some problems, so go
+through a changed page with only the keyboard too.
+
 ## Deployment
 
 A push to `main` publishes the site to

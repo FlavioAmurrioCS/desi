@@ -32,7 +32,7 @@ export default function ContactForm() {
 
   return (
     <Form className="confirmation-form-container" onSubmit={onSubmit}>
-      <h4>Send Us a Message</h4>
+      <h3>Send Us a Message</h3>
 
       <p>
         We take our commitment to our clients seriously. If you cannot find the answer to your

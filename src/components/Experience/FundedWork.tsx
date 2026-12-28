@@ -4,7 +4,7 @@ import fundedWork from "./FundedData";
 export default function FundedWork() {
   return (
     <div className="project-container">
-      <h3>Funded Projects</h3>
+      <h2>Funded Projects</h2>
       <div className="project-gallery fundedWork-gallery">
         {fundedWork.map((project, i) => (
           <ProjectTile
