@@ -5,15 +5,13 @@ name: Publish
 # run puts everything together again, so closed pull requests disappear and
 # runs can't overwrite each other's previews.
 #
-# These triggers run with write access, also for pull requests. That is safe
-# here: the code always comes from main, and the previews are finished files
-# that are only copied.
+# This trigger runs with write access, also after a pull request's checks. That
+# is safe here: the code always comes from main, and the previews are finished
+# files that are only copied.
 on: # zizmor: ignore[dangerous-triggers]
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Pull request closed]
     types: [completed]
-  pull_request_target:
-    types: [closed]
   workflow_dispatch:
 permissions: {}
 concurrency:
