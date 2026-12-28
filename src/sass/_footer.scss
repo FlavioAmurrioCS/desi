@@ -23,6 +23,19 @@
       @include font-component($icewhite, $alignment: center, $transform: uppercase);
     }
   }
+  .footer__links > div {
+    display: inline;
+  }
+  // Looks like the links next to it.
+  .footer__contact-btn {
+    padding: 0 2em;
+    border: none;
+    background: none !important;
+    line-height: inherit;
+    text-decoration: underline;
+    vertical-align: baseline;
+    @include font-component($icewhite, $alignment: center, $transform: uppercase);
+  }
   .footer__contact {
     margin: 1em 0;
     @include font-component($icewhite, $alignment: center);
@@ -38,13 +51,6 @@
   div {
     padding: 0.5em;
     display: inline-flex;
-  }
-  .footer__socialmedia {
-    text-align: right;
-  }
-  .footer_icon {
-    width: 24px;
-    padding: 0.3rem;
   }
 }
 

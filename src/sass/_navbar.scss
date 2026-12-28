@@ -26,6 +26,12 @@ nav {
     }
   }
   .navbar-brand {
+    // Bootstrap 5.3 sets its own dark color here.
+    &,
+    &:hover,
+    &:focus {
+      color: $icewhite;
+    }
     padding: 0;
     margin: 1em !important;
   }

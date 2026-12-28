@@ -240,6 +240,17 @@
   }
 }
 
+.not-found {
+  min-height: 60vh;
+  padding: 10rem 5vw 5rem;
+  text-align: center;
+}
+
+.project-tile {
+  flex-shrink: 0;
+  text-align: center;
+}
+
 .experience-container {
   @include flex();
   align-items: center;

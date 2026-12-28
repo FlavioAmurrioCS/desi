@@ -3,15 +3,16 @@ import { Button, Modal, ModalBody } from "reactstrap";
 import { FaEnvelope, FaPhone } from "react-icons/fa";
 import ContactForm from "./EmailForm/Form";
 import constants from "./constants";
+import { toE164 } from "./phone";
 
-function ContactUsModal() {
+function ContactUsModal({ className = "contact-btn" }: { className?: string }) {
   const [modal, setModal] = useState(false);
 
   const toggle = () => setModal(!modal);
 
   return (
     <div>
-      <Button className="contact-btn" onClick={toggle}>
+      <Button className={className} onClick={toggle}>
         Contact Us
       </Button>
       <Modal className="project-modal" isOpen={modal} toggle={toggle}>
@@ -19,7 +20,7 @@ function ContactUsModal() {
           <div className="address-container">
             <span>
               <h3>Get in Touch</h3>
-              <a href={`tel:+${constants.COMPANY_PHONE}`}>
+              <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
                 {" "}
                 <FaPhone /> {constants.COMPANY_PHONE}
               </a>
