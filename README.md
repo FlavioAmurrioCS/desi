@@ -53,7 +53,15 @@ fails if:
 - an image does not load, or the console shows an error
 
 It also clicks buttons that appear later, such as the one in the contact form.
-CI runs this before each deploy. A weekly workflow adds `--external` to check
+CI runs this before each deploy. After it, CI checks the published site the same
+way, and `publish.yaml` fails if something is broken. To check a published site
+by hand, add its address:
+
+```sh
+vp run check-links https://flavioamurriocs.github.io/desi/
+```
+
+A weekly workflow adds `--external` to check
 links to other websites, which can break at any time.
 
 ## Accessibility
