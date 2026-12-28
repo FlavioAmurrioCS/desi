@@ -33,22 +33,3 @@
     }
   }
 }
-
-.add-services-container {
-  .card {
-    // Less room at the sides on phones, so long words stay in one piece.
-    padding: 2em min(2em, 6vw);
-    background-color: $darkblue;
-    color: $icewhite;
-    border-radius: 0;
-  }
-  hr {
-    border-top: 1px solid $icewhite;
-  }
-  button {
-    @extend .border-color-reset;
-    text-transform: uppercase;
-    border: 1px solid $icewhite;
-    border-radius: 0;
-  }
-}
