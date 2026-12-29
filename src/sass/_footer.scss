@@ -1,18 +1,24 @@
-@import "./variables";
-@import "./mixins";
+@use "./variables" as *;
 
 .footer {
-  @include font-component($icewhite, $alignment: center);
+  border-top: 1px solid $plan-blue;
+  background-color: $navy;
+  color: $white;
+  text-align: center;
   // The button looks like the links next to it.
   a,
-  .footer__contact-btn {
+  .footer__contact-btn.btn {
     // Tall enough to tap the right one.
     min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: $icewhite;
+    padding: 0;
+    border: none;
+    background: none;
+    color: $white;
     font-size: inherit;
+    line-height: inherit;
     text-decoration: underline;
     text-underline-offset: 0.2em;
     &:hover {
@@ -22,18 +28,15 @@
 }
 
 .footer__main {
-  background-color: $charcoal;
   padding: 2rem 1rem;
 }
 
 .footer__home img {
   width: 8rem;
-  height: auto;
 }
 
 .footer__name {
   margin: 0.5rem 0 1rem;
-  text-transform: uppercase;
 }
 
 .footer__links {
@@ -44,19 +47,9 @@
   column-gap: 1.5rem;
   margin: 0 0 1rem;
   padding: 0;
-  @media screen and (min-width: 700px) {
+  @media (min-width: 700px) {
     grid-template-columns: repeat(4, max-content);
     column-gap: 3rem;
-  }
-  a,
-  .footer__contact-btn {
-    text-transform: uppercase;
-  }
-  .footer__contact-btn {
-    padding: 0;
-    border: none;
-    background: none;
-    line-height: inherit;
   }
 }
 
@@ -65,7 +58,7 @@
   flex-direction: column;
   align-items: center;
   margin: 0;
-  @media screen and (min-width: 700px) {
+  @media (min-width: 700px) {
     flex-flow: row wrap;
     justify-content: center;
     column-gap: 3rem;
@@ -75,26 +68,11 @@
     margin-bottom: 0.5rem;
   }
   svg {
-    width: 1em;
-    margin: 0 0.6em 0 0;
+    margin-right: 0.6em;
   }
 }
 
 .footer__copyright {
-  background-color: $nightblack;
   padding: 0.75rem 0.5rem;
-}
-
-.pretend-footer {
-  padding: 3em;
-  @include flex(column);
-  h4 {
-    @include font-component($darkblue, 1em, center, uppercase);
-  }
-  .btn {
-    @extend .centered-block;
-    background-color: transparent;
-    color: $darkblue;
-    border: none;
-  }
+  border-top: 1px solid $plan-blue;
 }

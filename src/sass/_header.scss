@@ -1,0 +1,88 @@
+@use "./variables" as *;
+
+.site-header {
+  position: fixed;
+  z-index: 10;
+  width: 100%;
+  background-color: $navy;
+  color: $white;
+  font-weight: 500;
+  a {
+    color: $white;
+    text-decoration: none;
+  }
+  .navbar {
+    min-height: $header-height;
+    padding: 0 $edge;
+  }
+  .container-fluid {
+    gap: 0 1rem;
+  }
+  .navbar-toggler {
+    border-color: rgba($white, 0.5);
+  }
+}
+
+.site-header__home {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  // The name wraps when large text needs more room.
+  flex: 0 1 auto;
+  min-width: 0;
+  // Keeps the bar the same height when the menu opens below it.
+  min-height: $header-height;
+  margin-right: auto;
+  line-height: 1.2;
+  img {
+    width: 56px;
+  }
+}
+
+.site-header__links {
+  display: flex;
+  li a {
+    display: block;
+    padding: 0.75rem 0;
+    white-space: nowrap;
+  }
+  span {
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid transparent;
+  }
+  a:hover span {
+    border-color: rgba($white, 0.5);
+  }
+  a[aria-current="page"] span {
+    border-color: $white;
+  }
+}
+
+@media (min-width: $desktop) {
+  .site-header .navbar-collapse {
+    flex: none;
+  }
+  .site-header__links {
+    gap: 2.5rem;
+    margin-right: 1.5rem;
+  }
+}
+
+// The open menu is lighter than the title behind it, and covers the width.
+@media (max-width: $desktop - 0.02px) {
+  .site-header .navbar-collapse {
+    margin: 0 calc(-1 * #{$edge});
+    padding: 0 $edge;
+    background-color: $plan-blue;
+  }
+  .site-header__links {
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .gold-btn {
+    padding-inline: 1rem;
+  }
+}

@@ -50,7 +50,8 @@ tooling comes from the
 ## Layout
 
 - `src/components/` holds the pages and `src/components/constants.tsx` the
-  company details. Styles are in `src/sass/`.
+  company details. Styles are in `src/sass/`, with every color, font size and
+  margin in `_variables.scss`. Gold is only for what a visitor can press.
 - Every page has a `<PageInfo>` with its title and description. Publishing fails
   if a linked page has none.
 - `scripts/check-links.ts` checks every link and button of the build in `dist/`,

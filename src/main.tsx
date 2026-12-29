@@ -1,7 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-500.css";
+import "@fontsource/barlow/latin-600.css";
 import { BrowserRouter as Router } from "react-router-dom";
 import App from "./components/App";
 

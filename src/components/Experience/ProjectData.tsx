@@ -38,7 +38,7 @@ interface ConstructionProject {
 
 const projects: ConstructionProject[] = [
   {
-    locationTitle: "1025 CONNECTICUT AVENUE",
+    locationTitle: "1025 Connecticut Avenue",
     locationFull: "1025 CONNECTICUT AVENUE, NW suite 401 Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -50,7 +50,7 @@ const projects: ConstructionProject[] = [
     images: suite401,
   },
   {
-    locationTitle: "1020 CONNECTICUT AVENUE",
+    locationTitle: "1020 Connecticut Avenue",
     locationFull: "1020 CONNECTICUT AVENUE, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -62,7 +62,7 @@ const projects: ConstructionProject[] = [
     images: suite1020,
   },
   {
-    locationTitle: "1050 CONNECTICUT AVENUE",
+    locationTitle: "1050 Connecticut Avenue",
     locationFull: "1050 CONNECTICUT AVENUE, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -74,7 +74,7 @@ const projects: ConstructionProject[] = [
     images: suite1050,
   },
   {
-    locationTitle: "1730 RHODE ISLAND AVENUE",
+    locationTitle: "1730 Rhode Island Avenue",
     locationFull: "1730 RHODE ISLAND AVENUE, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -87,7 +87,7 @@ const projects: ConstructionProject[] = [
     images: suite1730,
   },
   {
-    locationTitle: "1425 K STREET",
+    locationTitle: "1425 K Street",
     locationFull: "1425 K STREET, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -99,7 +99,7 @@ const projects: ConstructionProject[] = [
     images: suite1425,
   },
   {
-    locationTitle: "2100 K STREET",
+    locationTitle: "2100 K Street",
     locationFull: "2100 K STREET, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -111,7 +111,7 @@ const projects: ConstructionProject[] = [
     images: suite2100,
   },
   {
-    locationTitle: "1100 L STREET",
+    locationTitle: "1100 L Street",
     locationFull: "1100 L STREET, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",
@@ -123,7 +123,7 @@ const projects: ConstructionProject[] = [
     images: suite1100,
   },
   {
-    locationTitle: "1800 G STREET",
+    locationTitle: "1800 G Street",
     locationFull: "1800 G STREET, NW Washington DC",
     requestedBy: "Department of Agriculture",
     dateSpanded: "May 25th, 2018 - Aug 14th, 2018",

@@ -1,0 +1,86 @@
+@use "./variables" as *;
+
+html {
+  font-size: $text;
+}
+
+body {
+  background-color: $paper;
+  color: $navy;
+  font-family: $font;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: $heading;
+}
+
+h3 {
+  font-size: $subheading;
+}
+
+.gold-btn.btn {
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 2px;
+  background-color: $gold;
+  color: $navy;
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover,
+  &:active,
+  &:focus-visible {
+    background-color: $gold-hover;
+    color: $navy;
+  }
+}
+
+.text-link {
+  color: $navy;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+// Every page puts its content in this, so all left and right edges line up.
+.page {
+  display: grid;
+  // Lets wide content shrink instead of widening the page.
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  padding: 3.5rem $edge 4.5rem;
+}
+
+// Columns limit the length of the lines and still fill the width of the page.
+.long-text {
+  columns: 2 19em;
+  column-gap: 3.5rem;
+  line-height: 1.6;
+  p {
+    margin-bottom: 1.5em;
+    orphans: 3;
+    widows: 3;
+  }
+  p:first-child {
+    column-span: all;
+    font-size: $text-lead;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.long-text__more {
+  margin-top: 1.5rem;
+}

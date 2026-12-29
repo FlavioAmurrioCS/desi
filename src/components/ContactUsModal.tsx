@@ -5,7 +5,7 @@ import ContactForm from "./EmailForm/Form";
 import constants from "./constants";
 import { toE164 } from "./phone";
 
-function ContactUsModal({ className = "contact-btn" }: { className?: string }) {
+function ContactUsModal({ className = "gold-btn" }: { className?: string }) {
   const [modal, setModal] = useState(false);
 
   const toggle = () => setModal(!modal);
@@ -15,24 +15,18 @@ function ContactUsModal({ className = "contact-btn" }: { className?: string }) {
       <Button className={className} onClick={toggle}>
         Contact Us
       </Button>
-      <Modal className="project-modal" isOpen={modal} toggle={toggle} labelledBy="contact-title">
+      <Modal className="contact-dialog" isOpen={modal} toggle={toggle} labelledBy="contact-title">
         <ModalBody>
-          <div className="address-container">
-            <span>
-              <h2 id="contact-title">Get in Touch</h2>
-              <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
-                {" "}
-                <FaPhone /> {constants.COMPANY_PHONE}
-              </a>
-              <br />
-              <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
-                <FaEnvelope /> {constants.COMPANY_EMAIL}
-              </a>
-            </span>
+          <div className="contact-dialog__info">
+            <h2 id="contact-title">Get in Touch</h2>
+            <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
+              <FaPhone aria-hidden /> {constants.COMPANY_PHONE}
+            </a>
+            <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
+              <FaEnvelope aria-hidden /> {constants.COMPANY_EMAIL}
+            </a>
           </div>
-          <div className="form">
-            <ContactForm />
-          </div>
+          <ContactForm />
         </ModalBody>
       </Modal>
     </div>

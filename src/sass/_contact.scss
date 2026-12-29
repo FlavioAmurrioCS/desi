@@ -1,0 +1,79 @@
+@use "./variables" as *;
+
+.contact-dialog {
+  max-width: min(68rem, 100vw - 2rem);
+  margin-inline: auto;
+  .modal-content {
+    color: $navy;
+    overflow: hidden;
+    border: none;
+    border-radius: 2px;
+  }
+  .modal-body {
+    display: grid;
+    padding: 0;
+    @media (min-width: $tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+.contact-dialog__info {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 16rem;
+  padding: 2rem 1rem;
+  // Darkens the photo, so the text stays readable on the bright lamps.
+  background:
+    linear-gradient(rgba($navy, 0.7), rgba($navy, 0.7)),
+    url("../img/contact-us-modal.webp") center / cover;
+  h2 {
+    color: $white;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 44px;
+    color: $gold-on-photo;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem min(2rem, 6vw);
+  h3 {
+    font-size: 1.5rem;
+  }
+  .contact-form__row {
+    display: grid;
+    gap: 1.25rem 1rem;
+    // Two fields don't fit side by side on a phone.
+    @media (min-width: 30em) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  label {
+    margin: 0;
+    font-weight: 500;
+  }
+  .form-control {
+    margin-top: 0.25rem;
+    border: 1px solid #707070;
+    border-radius: 2px;
+  }
+}
+
+.contact-form__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  p {
+    flex: 1 1 14rem;
+  }
+}

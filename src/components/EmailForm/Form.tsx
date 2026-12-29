@@ -1,5 +1,5 @@
 import { type FormEventHandler, useState } from "react";
-import { Button, Form, FormGroup, Input, Label } from "reactstrap";
+import { Button, Form, Input, Label } from "reactstrap";
 import constants from "../constants";
 
 function buildMailto(data: FormData): string {
@@ -31,7 +31,7 @@ export default function ContactForm() {
   };
 
   return (
-    <Form className="confirmation-form-container" onSubmit={onSubmit}>
+    <Form className="contact-form" onSubmit={onSubmit}>
       <h3>Send Us a Message</h3>
 
       <p>
@@ -39,7 +39,7 @@ export default function ContactForm() {
         questions on our site, or would like to inquire about future partnerships and projects,
         please do not hesitate to contact us.
       </p>
-      <FormGroup>
+      <div className="contact-form__row">
         <Label for="fullName">
           Full Name
           <Input type="text" id="fullName" name="fullName" placeholder="Full Name" required />
@@ -48,9 +48,9 @@ export default function ContactForm() {
           Company Name (Optional)
           <Input type="text" id="companyName" name="companyName" placeholder="Company Name" />
         </Label>
-      </FormGroup>
+      </div>
 
-      <FormGroup>
+      <div className="contact-form__row">
         <Label for="email">
           Email
           <Input type="email" id="email" name="email" placeholder="Email" required />
@@ -66,35 +66,35 @@ export default function ContactForm() {
             required
           />
         </Label>
-      </FormGroup>
+      </div>
 
-      <FormGroup>
-        <Label for="message">
-          Message
-          {/* Some email apps cut off long mailto links. */}
-          <Input
-            type="textarea"
-            id="message"
-            name="message"
-            placeholder="Ask us anything!"
-            maxLength={1200}
-            required
-          />
-        </Label>
-      </FormGroup>
-      <Button className="form-submit-btn" type="submit">
-        Write Email
-      </Button>
-      <p role="status">
-        {mailto === undefined ? (
-          "This opens your email app with your message filled in."
-        ) : (
-          <>
-            Press send in your email app to finish. If it did not open,{" "}
-            <a href={mailto}>try again</a> or write to {constants.COMPANY_EMAIL}.
-          </>
-        )}
-      </p>
+      <Label for="message">
+        Message
+        {/* Some email apps cut off long mailto links. */}
+        <Input
+          type="textarea"
+          id="message"
+          name="message"
+          placeholder="Ask us anything!"
+          maxLength={1200}
+          required
+        />
+      </Label>
+      <div className="contact-form__send">
+        <Button className="gold-btn" type="submit">
+          Write Email
+        </Button>
+        <p role="status">
+          {mailto === undefined ? (
+            "This opens your email app with your message filled in."
+          ) : (
+            <>
+              Press send in your email app to finish. If it did not open,{" "}
+              <a href={mailto}>try again</a> or write to {constants.COMPANY_EMAIL}.
+            </>
+          )}
+        </p>
+      </div>
     </Form>
   );
 }
