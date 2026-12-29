@@ -4,7 +4,9 @@ import ContactUsModal from "./ContactUsModal";
 import constants from "./constants";
 import { toE164 } from "./phone";
 
-const year = new Date().getFullYear();
+// Set by the build. A year from the visitor's clock could differ from the one in
+// the published HTML, and React would then draw the whole page again.
+const year = import.meta.env.VITE_YEAR as string;
 
 function Footer() {
   return (

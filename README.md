@@ -41,6 +41,7 @@ Each pull request runs the same comparison and links the report in its comment.
 
 ```sh
 vp run build
+vp run page-files dist https://www.desielectric.com
 vp run check-links
 ```
 
@@ -53,6 +54,7 @@ fails if:
 - an image does not load, or the console shows an error
 - a link opens a page below its top, or does not close the phone menu
 - a page has no description, or the same title as another page
+- a page has no text until the scripts run
 
 It also clicks buttons that appear later, such as the one in the contact form.
 CI runs this before each deploy. After it, CI checks the published site the same
@@ -89,6 +91,17 @@ through a changed page with only the keyboard too.
 shared links, and browser tabs. Add an entry for a new page there.
 `scripts/page-files.ts` writes them into the published files, together with the
 picture for shared links, `public/share.jpg`.
+
+## Page files
+
+`vp run page-files` finishes a build. It gives every page its own HTML file with
+the text and pictures already in it, so search engines can read the page and
+visitors see it before the scripts arrive. `src/prerender.tsx` makes that HTML.
+In the browser, React then takes over the page instead of drawing it again.
+
+This only works if the first drawing in the browser is the same as the HTML. Things
+that differ between visitors, such as the date or the window size, belong in an
+effect.
 
 ## Deployment
 

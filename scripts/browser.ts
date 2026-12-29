@@ -1,7 +1,13 @@
 /// <reference lib="dom" />
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { chromium, type Browser, type BrowserContext, type Page } from "playwright-core";
+import {
+  chromium,
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  type Page,
+} from "playwright-core";
 
 // Requests to this address are answered from the build folder, so the checks
 // need no server, no free port and no network access.
@@ -38,10 +44,18 @@ export function basePath(folder: string): string {
   return /<script[^>]+src="([^"]*\/)assets\//.exec(html)?.[1] ?? "/";
 }
 
-/** Opens a build folder as a website. Unknown pages load the app, as in production. */
-export async function openSite(browser: Browser, folder: string): Promise<BrowserContext> {
+/** Opens a build folder as a website, with the files that GitHub Pages would choose. */
+export async function openSite(
+  browser: Browser,
+  folder: string,
+  options: BrowserContextOptions = {},
+): Promise<BrowserContext> {
   const base = basePath(folder);
-  const context = await browser.newContext({ baseURL: ORIGIN, reducedMotion: "reduce" });
+  const context = await browser.newContext({
+    baseURL: ORIGIN,
+    reducedMotion: "reduce",
+    ...options,
+  });
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== ORIGIN) return route.abort();
@@ -50,7 +64,10 @@ export async function openSite(browser: Browser, folder: string): Promise<Browse
       const file = path.join(folder, pathname.slice(base.length));
       if (existsSync(file) && statSync(file).isFile()) return route.fulfill({ path: file });
       if (route.request().isNavigationRequest()) {
-        return route.fulfill({ path: path.join(folder, "index.html") });
+        const choices = [path.join(file, "index.html"), path.join(folder, "404.html")];
+        // Without page files, every page starts from the same one.
+        const page = choices.find((choice) => existsSync(choice));
+        return route.fulfill({ path: page ?? path.join(folder, "index.html") });
       }
     }
     await route.fulfill({ status: 404, body: "Not found" });
@@ -59,8 +76,12 @@ export async function openSite(browser: Browser, folder: string): Promise<Browse
 }
 
 /** Opens a published website, such as `https://www.desielectric.com/`. */
-export function openLiveSite(browser: Browser, address: URL): Promise<BrowserContext> {
-  return browser.newContext({ baseURL: address.origin, reducedMotion: "reduce" });
+export function openLiveSite(
+  browser: Browser,
+  address: URL,
+  options: BrowserContextOptions = {},
+): Promise<BrowserContext> {
+  return browser.newContext({ baseURL: address.origin, reducedMotion: "reduce", ...options });
 }
 
 /** GitHub Pages adds a slash to the address of a page. */

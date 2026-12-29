@@ -63,6 +63,9 @@ jobs:
       - run: vp install --frozen-lockfile
       # GitHub Pages serves the site from /desi/. A custom domain needs no --base.
       - run: vp run build --base=/desi/
+      - run: vp run page-files dist https://flavioamurriocs.github.io
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
       # Checks the files that get published, so a broken link stops publish.yaml.
       - run: vp run check-links --report "$RUNNER_TEMP/pr-report/links.json"
         env:

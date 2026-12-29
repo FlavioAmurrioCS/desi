@@ -25,6 +25,9 @@ jobs:
           install_args: node pnpm viteplus
       - run: vp install --frozen-lockfile
       - run: vp run build
+      - run: vp run page-files dist https://www.desielectric.com
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
       - run: vp run check-links --external
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome # comes with the runner
