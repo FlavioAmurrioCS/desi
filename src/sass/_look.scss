@@ -1,0 +1,228 @@
+// A sample of the look proposed in #41. It applies only while Who We Are is
+// open, so the header, footer and contact dialog of other pages stay the same.
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "./variables";
+
+$navy: #070c29;
+$plan-blue: #1b1f3d;
+$paper: #f7f7f8;
+$gold: #d89e00;
+
+$edge: max(1.25rem, calc((100vw - 68rem) / 2));
+
+@mixin gold-button {
+  background-color: $gold;
+  color: $navy;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html:has(.about-container) {
+  &,
+  body {
+    font-family: "Barlow", $font-stack;
+  }
+
+  .app-container {
+    background-color: $paper;
+  }
+
+  .about-container {
+    display: block;
+  }
+
+  // Title on the plan of a round table, with the lamp hanging over it.
+  .plan-title {
+    overflow: hidden;
+    background-color: $navy;
+    color: $icewhite;
+    padding-top: 80px; // the menu bar
+  }
+
+  .plan-title__inner {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 17rem;
+    padding: 3rem $edge 2.5rem;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 78%;
+      width: 34rem;
+      aspect-ratio: 1144 / 1146;
+      transform: translate(-50%, -50%);
+      background:
+        url("../img/receptionUP.png") top / 100% auto no-repeat,
+        url("../img/receptionDown.png") bottom / 100% auto no-repeat;
+      opacity: 0.28;
+    }
+    h1 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(2.1rem, 1.25rem + 4.2vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .plan-title__lamp {
+    display: none;
+  }
+
+  @media (min-width: 992px) {
+    .plan-title__inner {
+      min-height: 27rem;
+      padding-bottom: 4rem;
+      &::before {
+        left: calc(100% - #{$edge} - 14rem);
+        width: 46rem;
+        opacity: 0.4;
+      }
+    }
+    .plan-title__lamp {
+      display: block;
+      position: absolute;
+      top: -1rem;
+      left: calc(100% - #{$edge} - 14rem);
+      width: 19rem;
+      height: auto;
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+    .plan-title__lamp {
+      animation: lamp-down 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+  }
+
+  .statement {
+    padding: 3.5rem $edge 4.5rem;
+    color: $navy;
+    .long-text {
+      columns: 2 19em;
+      column-gap: 3.5rem;
+      line-height: 1.6;
+      p:first-child {
+        column-span: all;
+        margin-bottom: 1.5em;
+        font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+        font-weight: 500;
+        line-height: 1.45;
+      }
+    }
+  }
+
+  .gold-btn {
+    @include gold-button;
+    margin-top: 2.5rem;
+    padding: 0.75rem 1.75rem;
+    border: none;
+    border-radius: 2px;
+    &:hover,
+    &:focus-visible {
+      background-color: lighten($gold, 6%);
+      color: $navy;
+    }
+  }
+
+  nav {
+    text-transform: none;
+    font-weight: 500;
+    // The logo and the button line up with the text below.
+    > .navbar {
+      padding: 0 $edge !important;
+    }
+    .container-fluid {
+      padding: 0;
+    }
+    // The open menu is lighter than the title behind it, and covers the width.
+    @media (max-width: 991.98px) {
+      > .navbar {
+        height: auto;
+        min-height: 80px;
+      }
+      .navbar-toggler {
+        margin: 20px 0;
+      }
+      .navbar-collapse {
+        margin: 0 calc(-1 * #{$edge});
+        padding-bottom: 1rem;
+        background-color: $plan-blue;
+      }
+    }
+    .div-brand-alt {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+    .nav-item {
+      min-width: 0;
+      letter-spacing: 0;
+      a {
+        text-decoration: none;
+      }
+      :hover {
+        letter-spacing: 0;
+      }
+    }
+    .btn__contact {
+      @include gold-button;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0;
+      @media (max-width: 991.98px) {
+        margin-left: 0;
+      }
+      padding: 0;
+      border: none;
+      border-radius: 2px;
+      > div {
+        height: 100%;
+      }
+      &::after {
+        content: none;
+      }
+      .contact-btn {
+        padding: 0 1.5rem;
+        color: $navy;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+    }
+  }
+
+  .footer__main,
+  .footer__copyright {
+    background-color: $navy;
+  }
+  .footer__copyright {
+    border-top: 1px solid $plan-blue;
+  }
+  .footer__name,
+  .footer__links a,
+  .footer__links .footer__contact-btn {
+    text-transform: none;
+  }
+
+  .confirmation-form-container .form-submit-btn.btn {
+    @include gold-button;
+    // The general style for this button uses !important.
+    background-color: $gold !important;
+    border: none;
+    border-radius: 2px !important;
+  }
+}
+
+@keyframes lamp-down {
+  from {
+    transform: translate(-50%, -100%);
+  }
+}
