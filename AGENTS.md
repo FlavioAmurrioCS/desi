@@ -51,7 +51,7 @@ tooling comes from the
 
 - `src/components/` holds the pages and `src/components/constants.tsx` the
   company details. Styles are in `src/sass/`.
-- `src/pages.ts` has the title and description of every page. Publishing fails
+- Every page has a `<PageInfo>` with its title and description. Publishing fails
   if a linked page has none.
 - `scripts/check-links.ts` checks every link and button of the build in `dist/`,
   or of a published site if you pass its address.
