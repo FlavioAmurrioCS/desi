@@ -24,6 +24,7 @@ const EMAIL_APP_BLOCKED = /^Not allowed to launch 'mailto:' because a user gestu
 
 const problems: Places = new Map();
 const externalLinks: Places = new Map();
+const titles = new Map<string, string>();
 
 /** Waits until the page has not changed for half a second, and returns its content. */
 async function settle(page: Page): Promise<string> {
@@ -102,6 +103,16 @@ async function checkPage(page: Page, base: string, place: string): Promise<void>
   });
   for (const image of broken) note(problems, `Image does not load: ${image}`, place);
   await checkAddresses(page, base, place);
+
+  const pathname = withoutSlash(new URL(page.url()).pathname, base);
+  const title = await page.title();
+  const description = await page.evaluate(
+    () => document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
+  );
+  if (!description) note(problems, "The page has no description", place);
+  const other = titles.get(title) ?? pathname;
+  if (other !== pathname) note(problems, `The page has the same title as ${other}`, place);
+  titles.set(title, other);
 }
 
 /** The buttons a visitor can use now. An open dialog covers the others. */
@@ -280,6 +291,9 @@ try {
   const page = await open(site, missing, WIDTHS[0]);
   if (!NOT_FOUND.test(await page.locator(".app-container").innerText())) {
     note(problems, 'An unknown address does not show "Page not found"', missing);
+  }
+  if (!NOT_FOUND.test(await page.title())) {
+    note(problems, 'The title of an unknown address is not "Page not found"', missing);
   }
   if (values.external) await checkExternalLinks();
   summary = `${pages.length} pages at ${WIDTHS.length} widths, ${buttons} buttons clicked`;

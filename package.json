@@ -15,7 +15,7 @@
     "preview": "vp preview",
     "page-files": "node scripts/page-files.ts",
     "prepare": "vp config",
-    "surge-deploy": "tsc -b && vp build && cp dist/index.html dist/200.html && vpx surge dist www.desielectric.com"
+    "surge-deploy": "tsc -b && vp build && node scripts/page-files.ts dist https://www.desielectric.com && cp dist/index.html dist/200.html && vpx surge dist www.desielectric.com"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",

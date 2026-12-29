@@ -79,7 +79,7 @@ jobs:
           vp build --outDir preview --base="$BASE"
           # Search engines must skip the preview.
           sed -i 's|<head>|<head><meta name="robots" content="noindex">|' preview/index.html
-          vp run page-files preview
+          vp run page-files preview https://flavioamurriocs.github.io
       - if: ${{ github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
