@@ -243,6 +243,39 @@ async function checkNavigation(
   await page.close();
 }
 
+/** What visitors see before the scripts run, and search engines that never run them. */
+async function checkWithoutScripts(pathname: string): Promise<void> {
+  const place = `${pathname} without scripts`;
+  const site = await (live
+    ? openLiveSite(browser, live, { javaScriptEnabled: false })
+    : openSite(browser, folder, { javaScriptEnabled: false }));
+  const page = await site.newPage();
+  await page.goto(pathname);
+  const content = page.locator(".app-container");
+  const text = (await content.count()) > 0 ? (await content.innerText()).trim() : "";
+  if (!text) {
+    note(
+      problems,
+      "The HTML file has no text. Did `vp run page-files` run after the build?",
+      place,
+    );
+  } else if (NOT_FOUND.test(text) !== (pathname === missing)) {
+    note(problems, "The HTML file has the text of another page", place);
+  }
+  await site.close();
+}
+
+/** The published HTML gets old. React reports an error if it no longer fits. */
+async function checkNextYear(site: BrowserContext, pathname: string): Promise<void> {
+  const page = await site.newPage();
+  const place = `${pathname} next year`;
+  page.on("pageerror", (error) => note(problems, `Script error: ${error.message}`, place));
+  await page.clock.setFixedTime(new Date(new Date().getFullYear() + 1, 6, 1));
+  await visit(page, pathname);
+  await page.waitForTimeout(500);
+  await page.close();
+}
+
 /** Other websites, which can fail for reasons that have nothing to do with a change. */
 async function checkExternalLinks(): Promise<void> {
   await inParallel([...externalLinks], async ([href, places]) => {
@@ -289,6 +322,9 @@ try {
   );
 
   await inParallel(pages, (pathname) => checkNavigation(site, base, pathname));
+
+  await inParallel([...pages, missing], checkWithoutScripts);
+  await inParallel(pages, (pathname) => checkNextYear(site, pathname));
 
   const page = await open(site, missing, WIDTHS[0]);
   if (!NOT_FOUND.test(await page.locator(".app-container").innerText())) {

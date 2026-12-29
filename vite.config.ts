@@ -34,5 +34,8 @@ export default defineConfig({
       },
     ],
   },
+  define: {
+    "import.meta.env.VITE_YEAR": JSON.stringify(String(new Date().getFullYear())),
+  },
   plugins: lazyPlugins(() => [react()]),
 });

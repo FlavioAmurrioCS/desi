@@ -55,7 +55,11 @@ tooling comes from the
   if a linked page has none.
 - `scripts/check-links.ts` checks every link and button of the build in `dist/`,
   or of a published site if you pass its address.
-  Run `vp run build` and `vp run check-links` after changing one.
+  Run `vp run build`, `vp run page-files dist https://www.desielectric.com` and
+  `vp run check-links` after changing one.
+- `scripts/page-files.ts` puts the content of each page into its HTML file, with
+  `src/prerender.tsx`. Components must draw the same thing there and in the
+  browser, so don't read the date or `window` outside effects and event handlers.
 - `scripts/check-accessibility.ts` checks the same build with axe. Run
   `vp run check-accessibility` after changing markup or colors.
 - `scripts/compare/` compares screenshots of `main` and the current files. Run

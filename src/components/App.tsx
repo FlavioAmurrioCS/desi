@@ -3,7 +3,6 @@ import { Route, Routes, useLocation, useNavigationType } from "react-router-dom"
 
 import Navigation from "./Navigation";
 import Footer from "./Footer";
-import MemberItem from "./About/MemberItem";
 import NotFound from "./404NotFound";
 import "../sass/App.scss";
 import Home from "./Home/Home";
@@ -43,7 +42,6 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/members/:memberName" element={<MemberItem />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
