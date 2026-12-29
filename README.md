@@ -52,6 +52,7 @@ fails if:
 - a button does nothing or cannot be reached
 - an image does not load, or the console shows an error
 - a link opens a page below its top, or does not close the phone menu
+- a page has no description, or the same title as another page
 
 It also clicks buttons that appear later, such as the one in the contact form.
 CI runs this before each deploy. After it, CI checks the published site the same
@@ -81,6 +82,13 @@ or 360 pixels wide and in a narrow desktop window.
 Lines that start with `?` need a look by eye, such as text on top of a photo.
 They don't fail the check. An automated check finds only some problems, so go
 through a changed page with only the keyboard too.
+
+## Titles and descriptions
+
+`src/pages.ts` has the title and description of every page, for search results,
+shared links, and browser tabs. Add an entry for a new page there.
+`scripts/page-files.ts` writes them into the published files, together with the
+picture for shared links, `public/share.jpg`.
 
 ## Deployment
 
