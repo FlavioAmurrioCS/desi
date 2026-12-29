@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import type { BrowserContext, Page } from "playwright-core";
-import { visit, WIDTHS } from "../browser.ts";
+import { loadImages, visit, WIDTHS } from "../browser.ts";
 
 /** One screenshot to take: a page at a width, with nothing or one thing open. */
 export interface View {
@@ -65,9 +65,9 @@ export async function openView(site: BrowserContext, view: View): Promise<Page> 
         await page.getByRole("dialog").waitFor();
       }
     }
+    await loadImages(page);
     await page.evaluate(async () => {
       await document.fonts.ready;
-      await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
     });
     return page;
   } catch (error) {

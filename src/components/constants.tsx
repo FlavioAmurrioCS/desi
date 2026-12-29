@@ -1,5 +1,5 @@
 import companyLogo from "../img/logo.png";
-import companySeal from "../img/diversified_electric_logo.png";
+import companySeal from "../img/diversified_electric_logo.webp";
 
 const constants = {
   COMPANY_TITLE: "Diversified Electric Services Inc.",

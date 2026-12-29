@@ -11,7 +11,13 @@ function Footer() {
     <footer className="footer">
       <div className="footer__main">
         <Link className="footer__home" to="/">
-          <img src={constants.COMPANY_SEAL} alt={constants.COMPANY_TITLE} />
+          <img
+            loading="lazy"
+            src={constants.COMPANY_SEAL}
+            width={450}
+            height={314}
+            alt={constants.COMPANY_TITLE}
+          />
         </Link>
         <p className="footer__name">{constants.COMPANY_TITLE}</p>
         <ul className="footer__links">

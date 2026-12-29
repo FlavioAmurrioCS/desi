@@ -74,6 +74,7 @@
     img {
       position: absolute;
       width: 25rem;
+      height: auto;
       right: 65%;
       top: $lamp-end-position;
       animation: slideIn 0.5s ease-in-out;
@@ -297,6 +298,11 @@
 .project-tile {
   flex-shrink: 0;
   text-align: center;
+  img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .experience-container {
@@ -347,10 +353,6 @@
         width: calc(250px + 5vmax);
         height: calc(150px + 5vmax);
         margin: 1em 1.5em;
-        background-position: center;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-color: transparent;
 
         .overlay {
           // Darkest behind the address, so it stays readable on a bright photo.
@@ -381,11 +383,6 @@
         width: calc(250px + 5vmax);
         max-width: 100%;
         height: calc(150px + 5vmax);
-        background: none;
-        border: none;
-        background-size: 100%;
-        background-repeat: no-repeat;
-        background-position: center;
       }
     }
   }

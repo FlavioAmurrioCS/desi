@@ -9,6 +9,7 @@ import {
   basePath,
   findPaths,
   launch,
+  loadImages,
   openLiveSite,
   openSite,
   visit,
@@ -96,11 +97,12 @@ async function checkPage(page: Page, base: string, place: string): Promise<void>
   if (NOT_FOUND.test(text)) note(problems, "A link leads to a page that does not exist", place);
   else if (!text) note(problems, "A link leads to a blank page", place);
 
-  const broken = await page.evaluate(async () => {
-    const images = [...document.images];
-    await Promise.all(images.map((image) => image.decode().catch(() => {})));
-    return images.filter((image) => !image.naturalWidth).map((image) => image.alt || image.src);
-  });
+  await loadImages(page);
+  const broken = await page.evaluate(() =>
+    [...document.images]
+      .filter((image) => !image.naturalWidth)
+      .map((image) => image.alt || image.src),
+  );
   for (const image of broken) note(problems, `Image does not load: ${image}`, place);
   await checkAddresses(page, base, place);
 

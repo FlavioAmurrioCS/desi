@@ -1,5 +1,5 @@
 import acore from "../../img/projects/funded/acore.png";
-import acore1 from "../../img/projects/suite_1800/img1.jpg";
+import acore1 from "../../img/projects/suite_1800/img1.webp";
 import acore2 from "../../img/projects/suite_1800/img2.jpg";
 import acore3 from "../../img/projects/suite_1800/img3.jpg";
 const acoreProject = [acore1, acore2, acore3];
