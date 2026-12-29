@@ -2,59 +2,86 @@
 @import "./mixins";
 
 .footer {
-  color: $icewhite;
-}
-
-.footer__inner {
-  background-color: $charcoal;
-  text-align: center;
-}
-
-.footer__brand__img {
-  width: 15%;
-  margin: 1em;
-}
-
-.footer__navigation {
-  @include flex();
-  .footer__links {
-    a {
-      padding: 0 2em;
-      @include font-component($icewhite, $alignment: center, $transform: uppercase);
-    }
-  }
-  .footer__links > div {
-    display: inline;
-  }
-  // Looks like the links next to it.
+  @include font-component($icewhite, $alignment: center);
+  // The button looks like the links next to it.
+  a,
   .footer__contact-btn {
-    padding: 0 2em;
-    border: none;
-    background: none !important;
-    line-height: inherit;
+    // Tall enough to tap the right one.
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $icewhite;
+    font-size: inherit;
     text-decoration: underline;
-    vertical-align: baseline;
-    @include font-component($icewhite, $alignment: center, $transform: uppercase);
-  }
-  .footer__contact {
-    margin: 1em 0;
-    @include font-component($icewhite, $alignment: center);
-    a {
-      color: $yellow;
+    text-underline-offset: 0.2em;
+    &:hover {
+      text-decoration-thickness: 2px;
     }
   }
 }
 
-.footer__logistics {
+.footer__main {
+  background-color: $charcoal;
+  padding: 2rem 1rem;
+}
+
+.footer__home img {
+  width: 8rem;
+}
+
+.footer__name {
+  margin: 0.5rem 0 1rem;
+  text-transform: uppercase;
+}
+
+.footer__links {
+  display: grid;
+  // Two rows of two on phones, and one row where all four fit.
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  column-gap: 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  @media screen and (min-width: 700px) {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: 3rem;
+  }
+  a,
+  .footer__contact-btn {
+    text-transform: uppercase;
+  }
+  .footer__contact-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    line-height: inherit;
+  }
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  @media screen and (min-width: 700px) {
+    flex-flow: row wrap;
+    justify-content: center;
+    column-gap: 3rem;
+  }
+  p {
+    flex-basis: 100%;
+    margin-bottom: 0.5rem;
+  }
+  svg {
+    width: 1em;
+    margin: 0 0.6em 0 0;
+  }
+}
+
+.footer__copyright {
   background-color: $nightblack;
-  @include flex($direction: row, $wrap: wrap);
-  div {
-    padding: 0.5em;
-    display: inline-flex;
-  }
-  a {
-    color: $lightblue;
-  }
+  padding: 0.75rem 0.5rem;
 }
 
 .pretend-footer {

@@ -1,3 +1,4 @@
+import { FaEnvelope, FaFax, FaPhone } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ContactUsModal from "./ContactUsModal";
 import constants from "./constants";
@@ -8,52 +9,49 @@ const year = new Date().getFullYear();
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__inner footer__navigation">
-        <div className="footer__brand div__brand">
-          <Link to="/">
-            <img
-              className="footer__brand__img"
-              src={constants.COMPANY_SEAL}
-              alt={constants.COMPANY_TITLE}
-            />
-          </Link>
-          <p>{constants.COMPANY_TITLE}</p>
-        </div>
-        <div className="footer__links">
-          <Link to="/about">Who We Are</Link> |<Link to="/services">What We Do</Link> |
-          <Link to="/experience">Our Experience</Link> |
-          <ContactUsModal className="footer__contact-btn" />
-        </div>
-        <div className="footer__contact">
+      <div className="footer__main">
+        <Link className="footer__home" to="/">
+          <img src={constants.COMPANY_SEAL} alt={constants.COMPANY_TITLE} />
+        </Link>
+        <p className="footer__name">{constants.COMPANY_TITLE}</p>
+        <ul className="footer__links">
+          <li>
+            <Link to="/about">Who We Are</Link>
+          </li>
+          <li>
+            <Link to="/services">What We Do</Link>
+          </li>
+          <li>
+            <Link to="/experience">Our Experience</Link>
+          </li>
+          <li>
+            <ContactUsModal className="footer__contact-btn" />
+          </li>
+        </ul>
+        <address className="footer__contact">
           <p>
             1730 Rhode Island Ave NW - Suite 816 <br />
             Washington, DC, 20036
-            <br />
-            <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
-              {"📞"}
-              {constants.COMPANY_PHONE}
-            </a>{" "}
-            <br />
-            <a href={`fax:${toE164(constants.COMPANY_FAX)}`}>
-              {"📠"}
-              {constants.COMPANY_FAX}
-            </a>{" "}
-            <br />
-            <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
-              {constants.COMPANY_EMAIL}
-            </a>{" "}
-            <br />
           </p>
-        </div>
+          <a href={`tel:${toE164(constants.COMPANY_PHONE)}`}>
+            <FaPhone aria-hidden />
+            <span className="visually-hidden">Phone: </span>
+            {constants.COMPANY_PHONE}
+          </a>
+          <a href={`fax:${toE164(constants.COMPANY_FAX)}`}>
+            <FaFax aria-hidden />
+            <span className="visually-hidden">Fax: </span>
+            {constants.COMPANY_FAX}
+          </a>
+          <a href={`mailto:${constants.COMPANY_EMAIL}?subject=ClientQuestion`}>
+            <FaEnvelope aria-hidden />
+            {constants.COMPANY_EMAIL}
+          </a>
+        </address>
       </div>
-      <div className="footer__inner footer__logistics">
-        <div className="footer__copyright">
-          <p>
-            © {year} Copyright:
-            <a href={constants.COMPANY_WEBSITE}> {constants.COMPANY_TITLE}</a> All Rights Reserved.
-          </p>
-        </div>
-      </div>
+      <p className="footer__copyright">
+        © {year} {constants.COMPANY_TITLE}
+      </p>
     </footer>
   );
 }

@@ -6,7 +6,6 @@ const constants = {
   COMPANY_PHONE: "(571) 318-0076",
   COMPANY_FAX: "(571) 200-4340",
   COMPANY_EMAIL: "DESI@DesiElectric.com",
-  COMPANY_WEBSITE: "https://www.desielectric.com",
   COMPANY_LOGO: companyLogo,
   COMPANY_SEAL: companySeal,
   STATMENT_PURPOSE: `Welcome to Diversified Electric Services Inc., your go-to source for expert electrical services. Established in 1994, we are an experienced electrical company dedicated to providing top-quality electrical solutions for all your needs. Our team of licensed and experienced electricians are committed to delivering reliable, safe, and efficient services to residential, commercial, and industrial clients alike.
