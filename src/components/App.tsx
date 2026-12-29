@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 
 import Navigation from "./Navigation";
@@ -9,7 +9,6 @@ import Home from "./Home/Home";
 import About from "./About/About";
 import Experience from "./Experience/ExperienceContainer";
 import Services from "./Services/Services";
-import { findPage, NOT_FOUND } from "../pages";
 
 /** A link opens a page at its top. The browser handles its Back button itself. */
 function useScrollToTop() {
@@ -20,19 +19,8 @@ function useScrollToTop() {
   }, [key, navigationType]);
 }
 
-/** Published files already have this for the first page, but not for the next ones. */
-function usePageInfo() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    const { title, description } = findPage(pathname) ?? NOT_FOUND;
-    document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-  }, [pathname]);
-}
-
 export default function App() {
   useScrollToTop();
-  usePageInfo();
 
   return (
     <div className="App">

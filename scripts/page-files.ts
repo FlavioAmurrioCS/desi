@@ -6,7 +6,6 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { findPage, NOT_FOUND, type PageInfo } from "../src/pages.ts";
 import { basePath, findPaths, launch, openSite } from "./browser.ts";
 
 const [, , target = "dist", website] = process.argv;
@@ -49,32 +48,34 @@ async function loadRenderer(): Promise<(pathname: string) => Promise<string>> {
   return program.renderPage;
 }
 
-/** Links to pictures must be complete addresses here. */
-function fillIn({ title, description }: PageInfo, content: string, pathname?: string): string {
+/** React puts the tags for the head, such as the title, in front of the content. */
+const HEAD_TAGS = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)*/;
+
+function fillIn(html: string, pathname?: string): string {
+  const head = HEAD_TAGS.exec(html)?.[0] ?? "";
+  if (!head.includes("<title>") || !head.includes('<meta name="description"')) {
+    throw new Error(`Add a <PageInfo> to the page at ${pathname ?? "unknown addresses"}`);
+  }
+  // Links to pictures must be complete addresses here.
   const shared: Record<string, string> = {
     "og:type": "website",
-    "og:title": title,
-    "og:description": description,
     "og:image": new URL(`${base}share.jpg`, website).href,
     "og:image:width": "1200",
     "og:image:height": "630",
     ...(pathname && { "og:url": new URL(pathname, website).href }),
   };
   const tags = [
-    `<title>${escape(title)}</title>`,
-    `<meta name="description" content="${escape(description)}" />`,
+    ...head.split(/(?<=>)(?=<(?!\/))/),
     ...Object.entries(shared).map(
       ([property, content]) => `<meta property="${property}" content="${escape(content)}" />`,
     ),
     '<meta name="twitter:card" content="summary_large_image" />',
   ];
-  const placeholder = /<title>.*<\/title>\s*<meta name="description" content="" \/>/;
-  if (!placeholder.test(template)) throw new Error(`No empty title and description in ${folder}`);
   const root = '<div id="root"></div>';
   if (!template.includes(root)) throw new Error(`No empty ${root} in ${folder}`);
   return template
-    .replace(placeholder, () => tags.join("\n    "))
-    .replace(root, () => root.replace("><", () => `>${content}<`));
+    .replace("</head>", () => `  ${tags.join("\n    ")}\n  </head>`)
+    .replace(root, () => root.replace("><", () => `>${html.slice(head.length)}<`));
 }
 
 const browser = await launch();
@@ -87,15 +88,13 @@ try {
 const renderPage = await loadRenderer();
 for (const pathname of pages) {
   const name = decodeURIComponent(pathname.slice(base.length));
-  const info = findPage(`/${name}`);
-  if (!info) throw new Error(`Add a title and description for /${name} to src/pages.ts`);
   mkdirSync(path.join(folder, name), { recursive: true });
   writeFileSync(
     path.join(folder, name, "index.html"),
-    fillIn(info, await renderPage(pathname), pathname),
+    fillIn(await renderPage(pathname), pathname),
   );
 }
 // GitHub Pages shows this for every other address.
 const missing = await renderPage(`${base}no-such-page`);
-writeFileSync(path.join(folder, "404.html"), fillIn(NOT_FOUND, missing));
+writeFileSync(path.join(folder, "404.html"), fillIn(missing));
 console.log(`Pages: ${pages.join(", ")}`);

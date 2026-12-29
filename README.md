@@ -87,9 +87,9 @@ through a changed page with only the keyboard too.
 
 ## Titles and descriptions
 
-`src/pages.ts` has the title and description of every page, for search results,
-shared links, and browser tabs. Add an entry for a new page there.
-`scripts/page-files.ts` writes them into the published files, together with the
+The `<PageInfo>` in a page sets its title and description, for search results,
+shared links, and browser tabs. Add one to a new page.
+`scripts/page-files.ts` puts them into the published files, together with the
 picture for shared links, `public/share.jpg`.
 
 ## Page files

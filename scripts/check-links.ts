@@ -111,6 +111,10 @@ async function checkPage(page: Page, base: string, place: string): Promise<void>
   const description = await page.evaluate(
     () => document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
   );
+  const extra = await page.evaluate(
+    () => document.querySelectorAll('head > title, meta[name="description"]').length > 2,
+  );
+  if (extra) note(problems, "The page has more than one title or description", place);
   if (!description) note(problems, "The page has no description", place);
   const other = titles.get(title) ?? pathname;
   if (other !== pathname) note(problems, `The page has the same title as ${other}`, place);
@@ -270,7 +274,6 @@ async function checkNextYear(site: BrowserContext, pathname: string): Promise<vo
   const page = await site.newPage();
   const place = `${pathname} next year`;
   page.on("pageerror", (error) => note(problems, `Script error: ${error.message}`, place));
-  await page.clock.setFixedTime(new Date(new Date().getFullYear() + 1, 6, 1));
   await visit(page, pathname);
   await page.waitForTimeout(500);
   await page.close();
@@ -324,7 +327,10 @@ try {
   await inParallel(pages, (pathname) => checkNavigation(site, base, pathname));
 
   await inParallel([...pages, missing], checkWithoutScripts);
-  await inParallel(pages, (pathname) => checkNextYear(site, pathname));
+  const later = await (live ? openLiveSite(browser, live) : openSite(browser, folder));
+  // Before any page opens. Setting the clock of an open page fails at random.
+  await later.clock.setFixedTime(new Date(new Date().getFullYear() + 1, 6, 1));
+  await inParallel(pages, (pathname) => checkNextYear(later, pathname));
 
   const page = await open(site, missing, WIDTHS[0]);
   if (!NOT_FOUND.test(await page.locator(".app-container").innerText())) {
