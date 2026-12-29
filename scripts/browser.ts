@@ -80,6 +80,15 @@ export async function visit(page: Page, pathname: string): Promise<void> {
   await page.locator("#root > *").first().waitFor({ state: "attached" });
 }
 
+/** Loads every image, including the ones that wait until a visitor scrolls to them. */
+export async function loadImages(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const images = [...document.images];
+    for (const image of images) image.loading = "eager";
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  });
+}
+
 /** Follows the site's own links from the home page, so new pages are included. */
 export async function findPaths(site: BrowserContext, base = "/"): Promise<string[]> {
   const page = await site.newPage();

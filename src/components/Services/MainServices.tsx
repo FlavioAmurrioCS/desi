@@ -1,4 +1,4 @@
-import floorPlan from "../../img/floor-plan.jpg";
+import floorPlan from "../../img/floor-plan.webp";
 
 export default function MainServices() {
   return (

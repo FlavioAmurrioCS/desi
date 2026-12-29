@@ -12,13 +12,13 @@ export default function ProjectTile({
   showLabel = false,
 }: ProjectTileProps) {
   return (
-    <div
-      className={`project-tile ${className}`}
-      style={{ backgroundImage: `url(${image})` }}
-      role="img"
-      aria-label={label}
-    >
-      <div className="overlay">{showLabel && <p>{label}</p>}</div>
+    <div className={`project-tile ${className}`}>
+      <img loading="lazy" src={image} alt={showLabel ? "" : label} />
+      {showLabel && (
+        <div className="overlay">
+          <p>{label}</p>
+        </div>
+      )}
     </div>
   );
 }

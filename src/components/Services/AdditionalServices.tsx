@@ -1,6 +1,6 @@
 import { serviceData } from "./ServiceData";
 import ContactUsModal from "../ContactUsModal";
-import workTogether from "../../img/handshake.png";
+import workTogether from "../../img/handshake.webp";
 
 export default function AdditionalServices() {
   return (
@@ -23,7 +23,7 @@ export default function AdditionalServices() {
         <ContactUsModal className="services-list__contact" />
       </div>
       <div className="services-list__photo d-none d-lg-block">
-        <img src={workTogether} alt="Two men shaking hands" />
+        <img loading="lazy" src={workTogether} alt="Two men shaking hands" />
       </div>
     </section>
   );
