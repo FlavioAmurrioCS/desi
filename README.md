@@ -1,5 +1,7 @@
 # desi
 
+[![Tests](https://github.com/FlavioAmurrioCS/desi/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/FlavioAmurrioCS/desi/actions/workflows/main.yaml?query=branch%3Amain)
+
 Website of Diversified Electric Services Inc., built with React and
 [Vite+](https://viteplus.dev/guide/).
 
