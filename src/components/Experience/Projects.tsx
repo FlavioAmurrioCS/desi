@@ -4,20 +4,14 @@ import constants from "../constants";
 
 export default function Projects() {
   return (
-    <div className="project-container">
+    <section>
       <h2>Completed Projects</h2>
-      <p className="subtitle">{constants.PASTWORK_INTRO}</p>
+      <p className="projects__intro">{constants.PASTWORK_INTRO}</p>
       <div className="project-gallery">
-        {projects.map((project, i) => (
-          <ProjectTile
-            key={i}
-            className="project-btn"
-            image={project.images[0]}
-            label={project.locationTitle}
-            showLabel
-          />
+        {projects.map(({ locationTitle, images }) => (
+          <ProjectTile key={locationTitle} image={images[0]} label={locationTitle} showLabel />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

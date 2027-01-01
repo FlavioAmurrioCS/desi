@@ -1,24 +1,14 @@
 type ProjectTileProps = {
-  className: "project-btn" | "fundedWorkIcon";
   image: string;
   label: string;
   showLabel?: boolean;
 };
 
-export default function ProjectTile({
-  className,
-  image,
-  label,
-  showLabel = false,
-}: ProjectTileProps) {
+export default function ProjectTile({ image, label, showLabel = false }: ProjectTileProps) {
   return (
-    <div className={`project-tile ${className}`}>
+    <figure className="project-tile">
       <img loading="lazy" src={image} alt={showLabel ? "" : label} />
-      {showLabel && (
-        <div className="overlay">
-          <p>{label}</p>
-        </div>
-      )}
-    </div>
+      {showLabel && <figcaption>{label}</figcaption>}
+    </figure>
   );
 }

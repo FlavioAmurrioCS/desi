@@ -1,26 +1,28 @@
-$mainred: #b82626;
-$yellow: #d89e00;
-$darkblue: #070c29;
-$lightblue: #6ea8fe;
-$icewhite: #fff;
-$smokeyblack: #333;
-$paleblue: #e5e1ed;
-$charcoal: #161519;
-$nightblack: #0b0b0b;
+// The look of the whole site. Change a color, font or size here.
+$navy: #070c29;
+$plan-blue: #1b1f3d;
+$white: #fff;
+$paper: #f7f7f8;
+// Only for what a visitor can press. Text on it is navy, because gold text is
+// too faint on white.
+$gold: #d89e00;
+$gold-hover: #e6ad14;
+$gold-on-photo: #ffcf4b;
+$line: rgba(7, 12, 41, 0.25);
 
+$font: "Barlow", system-ui, sans-serif;
 // Never smaller than the normal text size, which matters on phones.
-$body-fontsize: max(1rem, calc(0.55em + 1vmin));
-$subheading: calc(0.75em + 1vmax);
-$heading: calc(1em + 1vmax);
-$title: calc(2.5em + 1vmax);
-$label: calc(0.33em + 1vmin);
+$text: max(1rem, calc(0.55em + 1vmin));
+$text-lead: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+$title: clamp(2.1rem, 1.25rem + 4.2vw, 4.5rem);
+$heading: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+$subheading: 1.25rem;
 
-$font-stack: "Roboto", Arial, Helvetica, sans-serif;
+// Space at the sides of every page. Content is at most 68rem wide.
+$edge: max(1.25rem, calc((100vw - 68rem) / 2));
+$header-height: 80px;
 
-$path--image: "../img/";
-$hero-image: "hero-img.webp";
-$project-image: "hero-projects.webp";
-$contact-us-img: "contact-us-modal.webp";
-
-$lamp-start-position: -30rem;
-$lamp-end-position: -15rem;
+$tablet: 768px;
+// The menu is behind a button below this width. Matches expand="lg" in
+// Navigation.tsx.
+$desktop: 992px;

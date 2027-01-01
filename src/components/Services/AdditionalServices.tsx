@@ -5,7 +5,7 @@ import workTogether from "../../img/handshake.webp";
 export default function AdditionalServices() {
   return (
     <section className="services-list">
-      <div className="services-list__text">
+      <div>
         <h2>A Comprehensive View of Our Services</h2>
         <p className="services-list__subtitle">Commercial Business Focus</p>
         <div className="services-list__columns">
@@ -20,7 +20,7 @@ export default function AdditionalServices() {
             </div>
           ))}
         </div>
-        <ContactUsModal className="services-list__contact" />
+        <ContactUsModal />
       </div>
       <div className="services-list__photo d-none d-lg-block">
         <img loading="lazy" src={workTogether} alt="Two men shaking hands" />

@@ -1,0 +1,92 @@
+@use "./variables" as *;
+
+// What We Do
+.services-intro {
+  display: grid;
+  gap: 2rem 3.5rem;
+  line-height: 1.6;
+  p:first-child {
+    font-size: $text-lead;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  ul {
+    margin: 1.25rem 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: $desktop) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.services-list {
+  display: grid;
+  gap: 3.5rem;
+  @media (min-width: $desktop) {
+    grid-template-columns: 1fr 16rem;
+  }
+}
+
+.services-list__subtitle {
+  margin-top: 0.5rem;
+}
+
+.services-list__columns {
+  display: grid;
+  gap: 2rem 2.5rem;
+  margin: 2rem 0 2.5rem;
+  line-height: 1.8;
+  h3 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $line;
+  }
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.services-list__photo {
+  position: relative;
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Our Experience
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 1.75rem;
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+}
+
+.project-tile {
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+}
+
+.projects__intro {
+  margin-top: 0.75rem;
+}

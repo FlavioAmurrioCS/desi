@@ -1,30 +1,33 @@
+import ContactUsModal from "../ContactUsModal";
 import constants from "../constants";
 import LongText from "../LongText";
-
-import lamp from "../../img/hanging-lamp.webp";
+import PageTitle from "../PageTitle";
+import lampPhoto from "../../img/hanging-lamp.webp";
 
 export default function StatementPurpose() {
+  // Lazy, so phones don't download a lamp that they don't show.
+  const lamp = (
+    <img
+      loading="lazy"
+      className="page-title__lamp"
+      src={lampPhoto}
+      width={900}
+      height={980}
+      alt=""
+    />
+  );
   return (
-    <div className="statement-container">
-      <div className="header">
-        {/* Lazy, so phones don't download a lamp that they don't show. */}
-        <img
-          loading="lazy"
-          className="lamp d-none d-lg-block"
-          src={lamp}
-          width={900}
-          height={980}
-          alt="hanging lamp"
-        />
+    <>
+      <PageTitle picture={lamp}>
         <h1>
-          We Are
-          <br />
+          We are <br />
           Diversified Electric
         </h1>
-      </div>
-      <div className="body">
+      </PageTitle>
+      <div className="page">
         <LongText>{constants.STATMENT_PURPOSE}</LongText>
+        <ContactUsModal />
       </div>
-    </div>
+    </>
   );
 }
