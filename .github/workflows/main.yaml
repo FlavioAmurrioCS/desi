@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # changelog-check compares with origin/main
-      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       - run: vp install --frozen-lockfile # the vp-check hook type checks the source
       - run: vale sync
       - uses: FlavioAmurrioCS/actions/pre-commit@fe6aa45abd1639f7f4dc9a8db7d3ea9f2e137b07 # v1.10.0
@@ -57,7 +57,7 @@ jobs:
         with:
           persist-credentials: false
       # Only the build tools. Versions come from .config/mise/config.toml.
-      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install_args: node pnpm viteplus
       - run: vp install --frozen-lockfile
@@ -124,7 +124,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the script also builds the commit the PR started from
-      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install_args: node pnpm viteplus
       - run: vp install --frozen-lockfile
